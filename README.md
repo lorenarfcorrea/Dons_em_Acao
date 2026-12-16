@@ -1,8 +1,16 @@
 # Dons em Ação
 
-![Logo Dons em Ação](images/logo.png)
+<p align="center">
+  <img src="images/logo.png" alt="Logo Dons em Ação" width="220">
+</p>
 
 **Conectando talentos para servir com amor.**
+
+## Acesso à aplicação
+
+A aplicação web está disponível no seguinte endereço:
+
+[Dons em Ação - Acessar aplicação](https://lorenarfcorrea.github.io/Dons_em_Acao/)
 
 ## Sobre o projeto
 
