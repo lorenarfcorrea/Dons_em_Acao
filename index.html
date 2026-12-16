@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dons em Ação</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+	<main>
+		<!-- Etapa 1 - Tela inicial e navegação -->
+		<h1 class="marca">
+			<img src="images/logo.png" width="1580" height="1002"
+				alt="Dons em Ação. Conectando talentos para servir com amor.">
+		</h1>
+		<p>Encontre oportunidades para ajudar ou convide voluntários para
+			sua atividade.</p>
+		<p id="aviso-armazenamento" role="status"></p>
+		<nav class="navegacao-principal" aria-label="Caminhos do Dons em Ação">
+			<ul>
+				<li><a href="#voluntario">Quero ser voluntário</a></li>
+				<li><a href="#solicitante">Busco voluntários</a></li>
+			</ul>
+		</nav>
+		<section id="voluntario">
+			<h2>Quero ser voluntário</h2>
+			<p>Encontre oportunidades de acordo com suas habilidades e
+				disponibilidade.</p>
+
+			<!-- Identificação do perfil do voluntário -->
+			<section id="perfil-voluntario" aria-labelledby="titulo-perfil">
+				<h2 id="titulo-perfil">Meu perfil de voluntário</h2>
+
+				<p>Selecione um perfil existente ou cadastre um novo voluntário.</p>
+
+				<p>
+					<label for="selecionar-perfil">Perfil em uso</label> <select
+						id="selecionar-perfil">
+						<option value="">Novo voluntário</option>
+					</select>
+				</p>
+
+				<form id="formulario-perfil">
+					<p>
+						<label for="nome-voluntario">Nome e Sobrenome</label> <input
+							id="nome-voluntario" type="text" required>
+					</p>
+
+					<p>
+						<label> <input id="receber-convites" type="checkbox"
+							checked> Receber convites
+						</label>
+					</p>
+				</form>
+			</section>
+
+
+
+
+
+
+
+			<!-- Etapa 2 - Lista de habilidades do voluntário -->
+			<fieldset>
+				<legend>
+					<strong>O que você sabe fazer?</strong>
+				</legend>
+				<div class="seletor-habilidade-voluntario">
+					<label for="habilidade-disponivel">Selecione uma habilidade</label>
+					<select id="habilidade-disponivel">
+						<option value="">Escolha uma opção</option>
+						<optgroup label="Recepção e acolhimento">
+							<option value="recepcao">Recepção de membros e
+								visitantes</option>
+							<option value="orientacao-de-novos-visitantes">Orientação
+								de novos visitantes</option>
+							<option value="distribuicao-de-boletins-e-materiais-informativos">Distribuição
+								de boletins e materiais informativos</option>
+							<option value="organizacao-dos-assentos">Organização dos
+								assentos</option>
+							<option value="acompanhamento-de-novos-membros">Acompanhamento
+								de novos membros</option>
+							<option value="atendimento-no-balcao-de-informacoes">Atendimento
+								no balcão de informações</option>
+							<option value="recepcao-de-convidados-e-palestrantes">Recepção
+								de convidados e palestrantes</option>
+							<option value="auxilio-a-idosos-e-pessoas-com-deficiencia">Auxílio
+								a idosos e pessoas com deficiência</option>
+							<option value="organizacao-do-estacionamento">Organização
+								do estacionamento</option>
+							<option value="contato-com-visitantes-apos-os-cultos">Contato
+								com visitantes após os cultos</option>
+						</optgroup>
+						<optgroup label="Louvor e adoração">
+							<option value="canto">Canto</option>
+							<option value="backing-vocal">Backing vocal</option>
+							<option value="coral">Coral</option>
+							<option value="violao">Violão</option>
+							<option value="guitarra">Guitarra</option>
+							<option value="contrabaixo">Contrabaixo</option>
+							<option value="teclado">Teclado</option>
+							<option value="piano">Piano</option>
+							<option value="bateria">Bateria</option>
+							<option value="percussao">Percussão</option>
+							<option value="outros-instrumentos-musicais">Outros
+								instrumentos musicais</option>
+							<option value="regencia-musical">Regência musical</option>
+							<option value="organizacao-de-repertorios">Organização
+								de repertórios</option>
+							<option value="preparacao-de-ensaios">Preparação de
+								ensaios</option>
+							<option value="manutencao-de-instrumentos-musicais">Manutenção
+								de instrumentos musicais</option>
+						</optgroup>
+						<optgroup label="Comunicação, mídia e tecnologia">
+							<option value="multimidia">Apoiar na multimídia</option>
+							<option value="operacao-de-mesa-de-som">Operação de mesa
+								de som</option>
+							<option value="operacao-de-iluminacao">Operação de
+								iluminação</option>
+							<option value="operacao-de-telao-e-painel-de-led">Operação
+								de telão e painel de LED</option>
+							<option value="projecao-de-letras-e-apresentacoes">Projeção
+								de letras e apresentações</option>
+							<option value="operacao-de-cameras">Operação de câmeras</option>
+							<option value="transmissao-de-cultos-ao-vivo">Transmissão
+								de cultos ao vivo</option>
+							<option value="fotografia">Fotografia</option>
+							<option value="filmagem">Filmagem</option>
+							<option value="edicao-de-videos">Edição de vídeos</option>
+							<option value="edicao-de-audio">Edição de áudio</option>
+							<option value="design-grafico">Design gráfico</option>
+							<option value="criacao-de-artes-digitais">Criação de
+								artes digitais</option>
+							<option value="administracao-de-redes-sociais">Administração
+								de redes sociais</option>
+							<option value="producao-de-conteudo">Produção de
+								conteúdo</option>
+							<option value="redacao-e-revisao-de-textos">Redação e
+								revisão de textos</option>
+							<option value="desenvolvimento-de-websites">Desenvolvimento
+								de websites</option>
+							<option value="desenvolvimento-de-aplicativos-e-sistemas">Desenvolvimento
+								de aplicativos e sistemas</option>
+							<option value="suporte-de-informatica">Suporte de
+								informática</option>
+							<option value="manutencao-de-computadores">Manutenção de
+								computadores</option>
+							<option value="configuracao-de-redes-e-internet">Configuração
+								de redes e internet</option>
+						</optgroup>
+						<optgroup label="Ministério infantil">
+							<option value="recepcao-e-cadastro-de-criancas">Recepção
+								e cadastro de crianças</option>
+							<option value="ensino-biblico-infantil">Ensino bíblico
+								infantil</option>
+							<option value="auxilio-em-sala-de-aula">Auxílio em sala
+								de aula</option>
+							<option value="contacao-de-historias">Contação de
+								histórias</option>
+							<option value="recreacao-infantil">Recreação infantil</option>
+							<option value="musica-infantil">Música infantil</option>
+							<option value="teatro-de-fantoches">Teatro de fantoches</option>
+							<option value="preparacao-de-materiais-pedagogicos">Preparação
+								de materiais pedagógicos</option>
+							<option value="organizacao-de-brinquedos">Organização de
+								brinquedos</option>
+							<option value="auxilio-no-bercario">Auxílio no berçário</option>
+							<option value="organizacao-de-eventos-infantis">Organização
+								de eventos infantis</option>
+							<option
+								value="acompanhamento-inclusivo-de-criancas-com-necessidades-especiais">Acompanhamento
+								inclusivo de crianças com necessidades especiais</option>
+						</optgroup>
+						<optgroup label="Ensino e formação cristã">
+							<option value="ensino-na-escola-biblica">Ensino na
+								escola bíblica</option>
+							<option value="ensino-para-adolescentes">Ensino para
+								adolescentes</option>
+							<option value="ensino-para-jovens">Ensino para jovens</option>
+							<option value="ensino-para-adultos">Ensino para adultos</option>
+							<option value="discipulado">Discipulado</option>
+							<option value="mentoria">Mentoria</option>
+							<option value="lideranca-de-pequenos-grupos">Liderança
+								de pequenos grupos</option>
+							<option value="preparacao-de-estudos-biblicos">Preparação
+								de estudos bíblicos</option>
+							<option value="organizacao-de-cursos-e-treinamentos">Organização
+								de cursos e treinamentos</option>
+							<option value="producao-de-materiais-didaticos">Produção
+								de materiais didáticos</option>
+							<option value="organizacao-da-biblioteca">Organização da
+								biblioteca</option>
+							<option value="apoio-a-alfabetizacao">Apoio à
+								alfabetização</option>
+							<option value="ensino-de-idiomas">Ensino de idiomas</option>
+						</optgroup>
+						<optgroup label="Apoio espiritual e cuidado">
+							<option value="intercessao">Intercessão</option>
+							<option value="grupos-de-oracao">Grupos de oração</option>
+							<option value="evangelismo">Evangelismo</option>
+							<option value="visitacao-hospitalar">Visitação
+								hospitalar</option>
+							<option value="visitacao-domiciliar">Visitação
+								domiciliar</option>
+							<option value="visitacao-a-idosos">Visitação a idosos</option>
+							<option value="acompanhamento-de-novos-convertidos">Acompanhamento
+								de novos convertidos</option>
+							<option value="apoio-a-pessoas-enlutadas">Apoio a
+								pessoas enlutadas</option>
+							<option value="apoio-a-familias-em-dificuldade">Apoio a
+								famílias em dificuldade</option>
+							<option value="acompanhamento-de-membros-afastados">Acompanhamento
+								de membros afastados</option>
+							<option value="escuta-e-acolhimento">Escuta e
+								acolhimento</option>
+							<option value="apoio-em-batismos">Apoio em batismos</option>
+							<option value="preparacao-da-santa-ceia">Preparação da
+								Santa Ceia</option>
+							<option value="apoio-a-lideranca-pastoral">Apoio à
+								liderança pastoral</option>
+						</optgroup>
+						<optgroup label="Ação social e comunitária">
+							<option value="arrecadacao-de-alimentos">Arrecadação de
+								alimentos</option>
+							<option value="montagem-de-cestas-basicas">Montagem de
+								cestas básicas</option>
+							<option value="distribuicao-de-alimentos">Distribuição
+								de alimentos</option>
+							<option value="arrecadacao-de-roupas">Arrecadação de
+								roupas</option>
+							<option value="organizacao-de-bazares-beneficentes">Organização
+								de bazares beneficentes</option>
+							<option value="preparacao-de-refeicoes-solidarias">Preparação
+								de refeições solidárias</option>
+							<option value="atendimento-a-populacao-em-situacao-de-rua">Atendimento
+								à população em situação de rua</option>
+							<option value="apoio-a-imigrantes-e-refugiados">Apoio a
+								imigrantes e refugiados</option>
+							<option value="apoio-a-familias-vulneraveis">Apoio a
+								famílias vulneráveis</option>
+							<option value="campanhas-de-arrecadacao">Campanhas de
+								arrecadação</option>
+							<option value="organizacao-de-doacoes">Organização de
+								doações</option>
+							<option value="reforco-escolar">Reforço escolar</option>
+							<option value="orientacao-profissional">Orientação
+								profissional</option>
+							<option value="auxilio-na-elaboracao-de-curriculos">Auxílio
+								na elaboração de currículos</option>
+							<option value="oficinas-de-capacitacao-profissional">Oficinas
+								de capacitação profissional</option>
+							<option value="projetos-de-inclusao-digital">Projetos de
+								inclusão digital</option>
+							<option value="acompanhamento-de-idosos">Acompanhamento
+								de idosos</option>
+							<option value="projetos-missionarios">Projetos
+								missionários</option>
+						</optgroup>
+						<optgroup label="Administração e secretaria">
+							<option value="atendimento-telefonico">Atendimento
+								telefônico</option>
+							<option value="atendimento-por-e-mail">Atendimento por
+								e-mail</option>
+							<option value="cadastro-de-membros">Cadastro de membros</option>
+							<option value="cadastro-de-visitantes">Cadastro de
+								visitantes</option>
+							<option value="cadastro-de-voluntarios">Cadastro de
+								voluntários</option>
+							<option value="organizacao-de-documentos">Organização de
+								documentos</option>
+							<option value="digitacao">Digitação</option>
+							<option value="elaboracao-de-relatorios">Elaboração de
+								relatórios</option>
+							<option value="organizacao-de-agendas">Organização de
+								agendas</option>
+							<option value="controle-de-frequencia">Controle de
+								frequência</option>
+							<option value="organizacao-de-escalas-de-voluntarios">Organização
+								de escalas de voluntários</option>
+							<option value="controle-de-estoque">Controle de estoque</option>
+							<option value="gestao-de-compras">Gestão de compras</option>
+							<option value="pesquisa-de-fornecedores">Pesquisa de
+								fornecedores</option>
+							<option value="apoio-a-tesouraria">Apoio à tesouraria</option>
+							<option value="apoio-contabil">Apoio contábil</option>
+							<option value="gestao-de-projetos">Gestão de projetos</option>
+							<option value="planejamento-estrategico">Planejamento
+								estratégico</option>
+							<option value="treinamento-de-voluntarios">Treinamento
+								de voluntários</option>
+						</optgroup>
+						<optgroup label="Eventos e organização">
+							<option value="planejamento-de-eventos">Planejamento de
+								eventos</option>
+							<option value="organizacao-de-conferencias">Organização
+								de conferências</option>
+							<option value="organizacao-de-congressos">Organização de
+								congressos</option>
+							<option value="organizacao-de-retiros">Organização de
+								retiros</option>
+							<option value="organizacao-de-acampamentos">Organização
+								de acampamentos</option>
+							<option value="organizacao-de-cerimonias">Organização de
+								cerimônias</option>
+							<option value="decoracao-de-ambientes">Decoração de
+								ambientes</option>
+							<option value="ornamentacao-floral">Ornamentação floral</option>
+							<option value="montagem-de-palcos">Montagem de palcos</option>
+							<option value="montagem-de-mesas-e-cadeiras">Montagem de
+								mesas e cadeiras</option>
+							<option value="credenciamento-de-participantes">Credenciamento
+								de participantes</option>
+							<option value="cerimonial">Cerimonial</option>
+							<option value="apresentacao-de-eventos">Apresentação de
+								eventos</option>
+							<option value="controle-de-inscricoes">Controle de
+								inscrições</option>
+							<option value="logistica-de-materiais">Logística de
+								materiais</option>
+							<option value="desmontagem-e-organizacao-pos-evento">Desmontagem
+								e organização pós-evento</option>
+						</optgroup>
+						<optgroup label="Alimentação e hospitalidade">
+							<option value="preparacao-de-alimentos">Preparação de
+								alimentos</option>
+							<option value="servico-de-cafe">Serviço de café</option>
+							<option value="servico-de-lanches">Serviço de lanches</option>
+							<option value="confeitaria">Confeitaria</option>
+							<option value="panificacao">Panificação</option>
+							<option value="organizacao-da-cozinha">Organização da
+								cozinha</option>
+							<option value="higienizacao-de-utensilios">Higienização
+								de utensílios</option>
+							<option value="distribuicao-de-refeicoes">Distribuição
+								de refeições</option>
+							<option value="planejamento-de-cardapios">Planejamento
+								de cardápios</option>
+							<option value="controle-de-suprimentos">Controle de
+								suprimentos</option>
+							<option value="atendimento-a-convidados">Atendimento a
+								convidados</option>
+							<option value="organizacao-de-confraternizacoes">Organização
+								de confraternizações</option>
+						</optgroup>
+						<optgroup label="Manutenção e infraestrutura">
+							<option value="pintura">Pintura</option>
+							<option value="carpintaria">Carpintaria</option>
+							<option value="marcenaria">Marcenaria</option>
+							<option value="eletricidade">Eletricidade</option>
+							<option value="hidraulica">Hidráulica</option>
+							<option value="jardinagem">Jardinagem</option>
+							<option value="paisagismo">Paisagismo</option>
+							<option value="pequenos-reparos">Pequenos reparos</option>
+							<option value="montagem-de-moveis">Montagem de móveis</option>
+							<option value="manutencao-predial">Manutenção predial</option>
+							<option value="manutencao-de-equipamentos">Manutenção de
+								equipamentos</option>
+							<option value="climatizacao-e-refrigeracao">Climatização
+								e refrigeração</option>
+							<option value="instalacao-de-equipamentos-audiovisuais">Instalação
+								de equipamentos audiovisuais</option>
+							<option value="limpeza-de-ambientes">Limpeza de
+								ambientes</option>
+							<option value="organizacao-de-depositos">Organização de
+								depósitos</option>
+							<option value="conservacao-do-patrimonio">Conservação do
+								patrimônio</option>
+							<option value="costura-e-reparos-em-tecidos">Costura e
+								reparos em tecidos</option>
+						</optgroup>
+						<optgroup label="Segurança, saúde e acessibilidade">
+							<option value="monitoramento-de-entradas-e-saidas">Monitoramento
+								de entradas e saídas</option>
+							<option value="orientacao-em-situacoes-de-emergencia">Orientação
+								em situações de emergência</option>
+							<option value="prevencao-de-acidentes">Prevenção de
+								acidentes</option>
+							<option value="primeiros-socorros">Primeiros socorros</option>
+							<option value="apoio-a-evacuacao-de-ambientes">Apoio à
+								evacuação de ambientes</option>
+							<option value="acompanhamento-de-pessoas-com-mobilidade-reduzida">Acompanhamento
+								de pessoas com mobilidade reduzida</option>
+							<option value="interpretacao-em-lingua-de-sinais-libras-ou-asl">Interpretação
+								em língua de sinais (Libras ou ASL)</option>
+							<option value="traducao-simultanea">Tradução simultânea</option>
+							<option value="apoio-a-acessibilidade">Apoio à
+								acessibilidade</option>
+							<option value="organizacao-de-campanhas-de-saude">Organização
+								de campanhas de saúde</option>
+							<option value="orientacao-sobre-prevencao-e-bem-estar">Orientação
+								sobre prevenção e bem-estar</option>
+						</optgroup>
+						<optgroup label="Artes e atividades criativas">
+							<option value="teatro">Teatro</option>
+							<option value="danca">Dança</option>
+							<option value="coreografia">Coreografia</option>
+							<option value="artesanato">Artesanato</option>
+							<option value="pintura-artistica">Pintura artística</option>
+							<option value="desenho">Desenho</option>
+							<option value="ilustracao">Ilustração</option>
+							<option value="costura">Costura</option>
+							<option value="confeccao-de-figurinos">Confecção de
+								figurinos</option>
+							<option value="cenografia">Cenografia</option>
+							<option value="producao-de-pecas-teatrais">Produção de
+								peças teatrais</option>
+							<option value="criacao-de-roteiros">Criação de roteiros</option>
+							<option value="escrita-criativa">Escrita criativa</option>
+							<option value="producao-de-materiais-decorativos">Produção
+								de materiais decorativos</option>
+							<option value="organizacao-de-oficinas-artisticas">Organização
+								de oficinas artísticas</option>
+						</optgroup>
+						<optgroup label="Transporte e logística">
+							<option value="transporte-de-membros">Transporte de
+								membros</option>
+							<option value="transporte-de-idosos">Transporte de
+								idosos</option>
+							<option value="transporte-de-convidados">Transporte de
+								convidados</option>
+							<option value="transporte-de-missionarios">Transporte de
+								missionários</option>
+							<option value="transporte-de-doacoes">Transporte de
+								doações</option>
+							<option value="retirada-de-compras">Retirada de compras</option>
+							<option value="entrega-de-materiais">Entrega de
+								materiais</option>
+							<option value="organizacao-de-viagens">Organização de
+								viagens</option>
+							<option value="carregamento-e-descarregamento-de-equipamentos">Carregamento
+								e descarregamento de equipamentos</option>
+							<option value="organizacao-de-almoxarifado">Organização
+								de almoxarifado</option>
+							<option value="controle-de-equipamentos-emprestados">Controle
+								de equipamentos emprestados</option>
+						</optgroup>
+						<optgroup label="Serviços profissionais especializados">
+							<option value="contabilidade">Contabilidade</option>
+							<option value="consultoria-juridica">Consultoria
+								jurídica</option>
+							<option value="administracao">Administração</option>
+							<option value="recursos-humanos">Recursos humanos</option>
+							<option value="psicologia">Psicologia</option>
+							<option value="enfermagem">Enfermagem</option>
+							<option value="medicina">Medicina</option>
+							<option value="nutricao">Nutrição</option>
+							<option value="fisioterapia">Fisioterapia</option>
+							<option value="assistencia-social">Assistência social</option>
+							<option value="arquitetura">Arquitetura</option>
+							<option value="engenharia">Engenharia</option>
+							<option value="marketing">Marketing</option>
+							<option value="traducao-e-interpretacao">Tradução e
+								interpretação</option>
+							<option value="consultoria-empresarial">Consultoria
+								empresarial</option>
+							<option value="programacao">Programação</option>
+							<option value="analise-de-dados">Análise de dados</option>
+							<option value="consultoria-financeira">Consultoria
+								financeira</option>
+							<option value="orientacao-educacional">Orientação
+								educacional</option>
+							<option value="design-de-interiores">Design de
+								interiores</option>
+						</optgroup>
+					</select>
+					<button type="button" id="adicionar-habilidade" disabled>Adicionar
+						habilidade</button>
+				</div>
+				<ul id="habilidades-selecionadas" class="escolhas-destacadas"
+					aria-label="Habilidades selecionadas"></ul>
+
+				<!-- Etapa 3 - Campo opcional para outra habilidade -->
+				<div>
+					<label for="outra-habilidade">Outra habilidade (descreva)</label> <input
+						type="text" id="outra-habilidade" name="outra-habilidade">
+				</div>
+
+				<!-- Etapa 24 - Concluir as habilidades escolhidas -->
+				<p>
+					<button type="button" class="confirmar-escolhas"
+						id="concluir-habilidades">Confirmar habilidades</button>
+				</p>
+				<p id="aviso-habilidades" class="aviso-escolhas" role="status"></p>
+			</fieldset>
+
+			<!-- Etapa 6 - Cidade do voluntário -->
+			<div style="margin-block: 1rem;">
+				<label for="cidade-voluntario"><strong>Qual é a sua
+						cidade?</strong></label> <select id="cidade-voluntario" name="cidade-voluntario">
+					<option value="">Selecione sua cidade</option>
+					<option value="newark-nj">Newark (NJ)</option>
+					<option value="east-newark-nj">East Newark (NJ)</option>
+					<option value="harrison-nj">Harrison (NJ)</option>
+					<option value="kearny-nj">Kearny (NJ)</option>
+					<option value="east-orange-nj">East Orange (NJ)</option>
+					<option value="irvington-nj">Irvington (NJ)</option>
+					<option value="hillside-nj">Hillside (NJ)</option>
+					<option value="orange-nj">Orange (NJ)</option>
+					<option value="belleville-nj">Belleville (NJ)</option>
+					<option value="north-arlington-nj">North Arlington (NJ)</option>
+					<option value="south-orange-nj">South Orange (NJ)</option>
+					<option value="bloomfield-nj">Bloomfield (NJ)</option>
+					<option value="jersey-city-nj">Jersey City (NJ)</option>
+					<option value="glen-ridge-nj">Glen Ridge (NJ)</option>
+					<option value="maplewood-nj">Maplewood (NJ)</option>
+					<option value="elizabeth-nj">Elizabeth (NJ)</option>
+				</select>
+			</div>
+
+			<!-- Etapa 7 - Disponibilidade do voluntário por dia e horário -->
+			<fieldset id="disponibilidade-voluntario">
+				<legend>
+					<strong>Quando você pode ajudar?</strong>
+				</legend>
+				<p>Escolha um dia e informe os horários de início e fim.</p>
+
+				<div id="dias-disponiveis"></div>
+				<button type="button" id="adicionar-dia">Adicionar outro
+					dia</button>
+				<!-- Etapa 24 - Concluir e destacar os horários escolhidos -->
+				<button type="button" class="confirmar-escolhas"
+					id="concluir-horarios">Confirmar horários</button>
+				<p id="aviso-horarios" class="aviso-escolhas" role="status"></p>
+				<ul id="horarios-concluidos" class="escolhas-destacadas"
+					aria-label="Horários selecionados" hidden></ul>
+
+				<template id="modelo-dia-disponivel">
+					<fieldset>
+						<legend>Dia e horário disponíveis</legend>
+						<label> Dia da semana <select name="dia-disponivel">
+								<option value="">Escolha um dia</option>
+								<option value="segunda">Segunda-feira</option>
+								<option value="terca">Terça-feira</option>
+								<option value="quarta">Quarta-feira</option>
+								<option value="quinta">Quinta-feira</option>
+								<option value="sexta">Sexta-feira</option>
+								<option value="sabado">Sábado</option>
+								<option value="domingo">Domingo</option>
+						</select>
+						</label> <label> Início <select name="inicio-disponivel">
+								<option value="">Escolha um horário</option>
+						</select>
+						</label> <label> Fim <select name="fim-disponivel">
+								<option value="">Escolha um horário</option>
+						</select>
+						</label>
+						<button type="button" hidden>Remover dia</button>
+					</fieldset>
+				</template>
+			</fieldset>
+
+			<!-- Etapa 4 - Lista de oportunidades disponíveis -->
+
+			<!-- Salvar o cadastro completo do voluntário -->
+			<p>
+				<button type="submit" form="formulario-perfil">Salvar
+					perfil</button>
+			</p>
+
+			<p id="aviso-perfil" role="status"></p>
+
+			<section class="oportunidades-disponiveis"
+				aria-labelledby="titulo-oportunidades">
+				<h3 id="titulo-oportunidades">Oportunidades disponíveis</h3>
+
+				<!-- Etapa 11 - Mensagem quando nenhuma vaga combina com os filtros -->
+				<p id="sem-oportunidades" role="status" hidden>Nenhuma
+					oportunidade encontrada. Tente ajustar os filtros.</p>
+
+				<div id="lista-oportunidades"></div>
+			</section>
+
+			<!-- Etapa 20 - Perfil e acompanhamento do voluntário -->
+			<section aria-labelledby="titulo-interesses">
+				<h3 id="titulo-interesses">Meus interesses e convites</h3>
+				<div id="painel-voluntario"></div>
+			</section>
+		</section>
+		<!-- Seção do solicitante criada na etapa 1 -->
+		<section id="solicitante">
+			<h2>Busco voluntários</h2>
+			<p>Publique uma oportunidade para sua atividade.</p>
+
+			<!-- Etapa 18 - Formulário e revisão da oportunidade -->
+			<form id="formulario-oportunidade" method="post">
+				<!-- Etapa 13 - Dados básicos da oportunidade -->
+				<fieldset id="dados-oportunidade">
+					<legend>
+						<strong>Dados da oportunidade</strong>
+					</legend>
+
+					<div>
+						<label for="titulo-oportunidade">Título da vaga</label> <input
+							type="text" id="titulo-oportunidade" name="titulo-oportunidade"
+							style="width: 16rem; max-width: 100%; box-sizing: border-box;"
+							required>
+					</div>
+
+					<div>
+						<label for="descricao-oportunidade">Descrição da atividade</label>
+						<textarea id="descricao-oportunidade"
+							name="descricao-oportunidade" rows="3" required></textarea>
+					</div>
+
+					<div>
+						<label for="responsavel-oportunidade">Nome da pessoa ou
+							instituição</label> <input id="responsavel-oportunidade" type="text"
+							required>
+					</div>
+
+					<!-- Etapa 14 - Habilidade procurada na vaga -->
+					<div>
+						<label for="habilidade-procurada">Habilidade procurada</label> <select
+							id="habilidade-procurada" name="habilidade-procurada">
+							<option value="" selected>Escolha uma opção</option>
+						</select>
+						<button type="button" id="adicionar-habilidade-da-vaga" disabled>Adicionar
+							habilidade</button>
+						<ul id="habilidades-da-vaga" class="escolhas-destacadas"
+							aria-label="Habilidades procuradas selecionadas"></ul>
+						<button type="button" class="confirmar-escolhas"
+							id="concluir-habilidades-da-vaga">Confirmar habilidades</button>
+						<p id="aviso-habilidades-da-vaga" class="aviso-escolhas"
+							role="status"></p>
+					</div>
+
+					<!-- Etapa 15 - Local da atividade -->
+					<div>
+						<label for="cidade-oportunidade">Cidade da atividade</label> <select
+							id="cidade-oportunidade" name="cidade-oportunidade" required></select>
+					</div>
+
+					<div>
+						<label for="endereco-oportunidade">Endereço do local</label> <input
+							type="text" id="endereco-oportunidade"
+							name="endereco-oportunidade" required>
+					</div>
+
+					<!-- Etapa 16 - Horário e quantidade de voluntários -->
+					<fieldset id="horario-inicial" class="linha-horario">
+						<legend>
+							<strong>Horário da atividade</strong>
+						</legend>
+						<div>
+							<label for="dia-oportunidade">Dia da semana</label> <select
+								id="dia-oportunidade" name="dia-oportunidade" required>
+								<option value="">Escolha um dia</option>
+								<option value="segunda">Segunda-feira</option>
+								<option value="terca">Terça-feira</option>
+								<option value="quarta">Quarta-feira</option>
+								<option value="quinta">Quinta-feira</option>
+								<option value="sexta">Sexta-feira</option>
+								<option value="sabado">Sábado</option>
+								<option value="domingo">Domingo</option>
+							</select>
+						</div>
+
+						<div>
+							<label for="inicio-oportunidade">Início</label> <select
+								id="inicio-oportunidade" name="inicio-oportunidade" required>
+								<option value="">Escolha um horário</option>
+							</select>
+						</div>
+
+						<div>
+							<label for="fim-oportunidade">Fim</label> <select
+								id="fim-oportunidade" name="fim-oportunidade" required>
+								<option value="">Escolha um horário</option>
+							</select>
+						</div>
+
+						<div>
+							<label for="quantidade-voluntarios">Quantidade de
+								voluntários</label> <input type="number" id="quantidade-voluntarios"
+								name="quantidade-voluntarios" min="1" step="1" value="1"
+								required>
+						</div>
+					</fieldset>
+					<div id="horarios-extras"></div>
+					<p>
+						<button type="button" id="adicionar-horario-vaga">Adicionar
+							outro horário</button>
+						<button type="button" class="confirmar-escolhas"
+							id="concluir-horarios-da-vaga">Confirmar horários</button>
+					</p>
+					<p id="aviso-horarios-da-vaga" class="aviso-escolhas" role="status"></p>
+					<ul id="horarios-da-vaga" class="escolhas-destacadas"
+						aria-label="Horários da vaga selecionados" hidden></ul>
+
+					<!-- Etapa 17 - Prazo para formar a equipe -->
+					<div>
+						<label for="data-prazo-oportunidade">Data-limite para
+							confirmar a equipe</label> <input type="date"
+							id="data-prazo-oportunidade" name="data-prazo-oportunidade"
+							required>
+					</div>
+
+					<div>
+						<label for="hora-prazo-oportunidade">Horário limite</label> <select
+							id="hora-prazo-oportunidade" name="hora-prazo-oportunidade"
+							required>
+							<option value="">Escolha um horário</option>
+						</select>
+					</div>
+				</fieldset>
+
+				<p>
+					<button type="submit">Revisar oportunidade</button>
+				</p>
+			</form>
+
+			<section id="revisao-oportunidade" aria-labelledby="titulo-revisao"
+				hidden>
+				<h3 id="titulo-revisao" tabindex="-1">Confira os dados da
+					oportunidade</h3>
+				<dl id="resumo-oportunidade"></dl>
+				<button type="button" id="publicar-oportunidade">Publicar
+					oportunidade</button>
+			</section>
+
+			<p>
+				<button type="button" id="cancelar-edicao" hidden>Cancelar
+					edição</button>
+			</p>
+			<p id="aviso-vaga" role="status"></p>
+
+			<!-- Etapa 23 - Controle das oportunidades publicadas -->
+			<section aria-labelledby="titulo-painel-vagas">
+				<h3 id="titulo-painel-vagas">Minhas oportunidades</h3>
+				<div id="painel-vagas"></div>
+			</section>
+
+			<!-- Etapa 28 - Relatórios de voluntários e buscas -->
+			<section aria-labelledby="titulo-relatorios">
+				<h3 id="titulo-relatorios">Relatórios</h3>
+				<h4>Voluntários cadastrados</h4>
+				<p id="total-voluntarios"></p>
+				<ul id="relatorio-voluntarios"></ul>
+				<button type="button" id="exportar-voluntarios">Exportar
+					voluntários (CSV)</button>
+
+				<h4>Histórico de buscas de voluntários</h4>
+				<p id="total-buscas"></p>
+				<ol id="historico-buscas"></ol>
+				<button type="button" id="exportar-buscas">Exportar buscas
+					(CSV)</button>
+			</section>
+		</section>
+
+		<footer>
+			<p>
+				“Sirvam uns aos outros, cada um conforme o dom que recebeu, como
+				encarregados de administrar bem a multiforme graça de Deus.” <strong>(1
+					Pedro 4:10)</strong>
+			</p>
+		</footer>
+	</main>
+
+	<!-- Lógica da página: filtros, cadastro e acompanhamento -->
+	<script src="js/script.js"></script>
+</body>
+</html>

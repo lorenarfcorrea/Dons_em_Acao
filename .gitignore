@@ -1,0 +1,20 @@
+# Configuracoes locais do Eclipse
+.project
+.settings/
+.metadata/
+
+# Arquivos temporarios
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
+
+# Arquivos de backup
+backup/
+*.bak
+
+# Relatorios e dados dos participantes
+*.csv
+
+# Arquivos com configuracoes privadas
+.env

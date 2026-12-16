@@ -1,0 +1,296 @@
+/* Espaçamento entre os campos da oportunidade. */
+#dados-oportunidade>div+div {
+	margin-block-start: 0.75rem;
+}
+
+body {
+	font-family: system-ui, sans-serif;
+	line-height: 1.5;
+	margin: 0;
+}
+
+main {
+	max-width: 56rem;
+	margin: auto;
+	padding: 1rem;
+}
+
+fieldset {
+	min-inline-size: 0;
+}
+
+label, button, input, select, textarea {
+	max-width: 100%;
+}
+
+input, select, textarea, button {
+	box-sizing: border-box;
+	font: inherit;
+}
+
+article {
+	border: 1px solid #b8b8b8;
+	border-radius: 0.5rem;
+	padding: 0.75rem;
+	margin-block: 0.75rem;
+	overflow-wrap: anywhere;
+}
+
+article h4 {
+	margin-block-start: 0;
+}
+
+article address {
+	font-style: normal;
+}
+
+.linha-horario {
+	margin-block: 0.75rem;
+}
+
+.linha-horario>div+div {
+	margin-block-start: 0.5rem;
+}
+
+/* Etapa 24 - Destaques das escolhas do voluntário. */
+.escolhas-destacadas:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0;
+}
+
+.escolhas-destacadas li {
+	background: #e5f4eb;
+	border: 1px solid #56826b;
+	border-radius: 0.5rem;
+	color: #173c29;
+	padding: 0.4rem 0.65rem;
+}
+
+.escolhas-destacadas button {
+	margin-inline-start: 0.35rem;
+}
+
+.confirmar-escolhas {
+	background: #165c39;
+	border: 1px solid #165c39;
+	border-radius: 0.35rem;
+	color: #fff;
+	cursor: pointer;
+	padding: 0.3rem 0.65rem;
+}
+
+.aviso-escolhas {
+	font-weight: 600;
+	margin-block: 0.5rem;
+}
+
+/* Etapa 26 - Cores da logo do Dons em Ação. */
+:root {
+	--azul-marinho: #062b4a;
+	--dourado: #e8a600;
+	--verde-petroleo: #00685f;
+	--verde-claro: #e3f4ef;
+	--fundo: #f8f7f1;
+	--borda: #a0b8bd;
+}
+
+body {
+	background: var(--fundo);
+	color: var(--azul-marinho);
+}
+
+.marca {
+	margin-block: 0.5rem 1rem;
+}
+
+.marca img {
+	display: block;
+	width: min(100%, 19rem);
+	height: auto;
+}
+
+.navegacao-principal ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	list-style: none;
+	padding: 0;
+}
+
+.navegacao-principal a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	box-sizing: border-box;
+	background: var(--azul-marinho);
+	border: 1px solid var(--azul-marinho);
+	border-radius: 0.5rem;
+	box-shadow: 0 2px 5px rgb(6 43 74/ 20%);
+	color: #fff;
+	font-size: 1.1rem;
+	font-weight: 700;
+	padding: 0.55rem 1.05rem;
+	text-align: center;
+	text-decoration: none;
+}
+
+.navegacao-principal a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+#descricao-oportunidade {
+	display: block;
+	width: 34rem;
+	margin-block-start: 0.25rem;
+}
+
+.navegacao-principal li+li a {
+	background: var(--dourado);
+	color: var(--azul-marinho);
+}
+
+fieldset, article {
+	background: #fff;
+	border-color: var(--borda);
+}
+
+article {
+	border-inline-start: 0.3rem solid var(--dourado);
+}
+
+button {
+	background: #fff;
+	border: 1px solid var(--verde-petroleo);
+	border-radius: 0.35rem;
+	color: var(--verde-petroleo);
+	padding: 0.25rem 0.55rem;
+}
+
+button:enabled {
+	cursor: pointer;
+}
+
+button:disabled {
+	border-color: var(--borda);
+	color: #536671;
+}
+
+.escolhas-destacadas li {
+	background: var(--verde-claro);
+	border-color: var(--verde-petroleo);
+	color: var(--azul-marinho);
+}
+
+.confirmar-escolhas {
+	background: var(--verde-petroleo);
+	border-color: var(--verde-petroleo);
+	color: #fff;
+}
+
+.aviso-escolhas {
+	color: var(--verde-petroleo);
+}
+
+:focus-visible {
+	outline: 3px solid var(--azul-marinho);
+	outline-offset: 3px;
+}
+
+/* Mantém o seletor e o botão de adicionar na mesma linha. */
+.seletor-habilidade-voluntario {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.35rem 0.5rem;
+	max-width: 38rem;
+}
+
+.seletor-habilidade-voluntario label {
+	grid-column: 1/-1;
+}
+
+.seletor-habilidade-voluntario select {
+	width: 100%;
+	min-width: 0;
+}
+
+/* As cores dos atalhos também identificam as áreas dos formulários. */
+#voluntario {
+	--cor-area: var(--azul-marinho);
+	--fundo-area: #edf3f8;
+}
+
+#solicitante {
+	--cor-area: #8a5600;
+	--fundo-area: #fff6df;
+}
+
+#voluntario, #solicitante {
+	background: var(--fundo-area);
+	border: 1px solid var(--cor-area);
+	border-inline-start-width: 0.35rem;
+	border-radius: 0.6rem;
+	margin-block: 1.25rem;
+	padding: clamp(0.75rem, 3vw, 1.25rem);
+}
+
+#voluntario>h2, #solicitante>h2 {
+	color: var(--cor-area);
+	margin-block-start: 0;
+}
+
+#voluntario fieldset, #solicitante fieldset, #voluntario article,
+	#solicitante article {
+	border-color: var(--cor-area);
+}
+
+#voluntario legend, #solicitante legend {
+	color: var(--cor-area);
+}
+
+#voluntario button:enabled:not(.confirmar-escolhas), #solicitante button:enabled:not(.confirmar-escolhas)
+	{
+	border-color: var(--cor-area);
+	color: var(--cor-area);
+}
+
+#voluntario .confirmar-escolhas, #solicitante .confirmar-escolhas {
+	background: var(--verde-petroleo);
+	border-color: var(--verde-petroleo);
+	color: #fff;
+}
+
+#voluntario .escolhas-destacadas li, #solicitante .escolhas-destacadas li
+	{
+	background: var(--verde-claro);
+	border-color: var(--verde-petroleo);
+}
+
+#voluntario .aviso-escolhas, #solicitante .aviso-escolhas {
+	color: var(--verde-petroleo);
+}
+
+/* Destaca o atalho da área que está aberta. */
+.navegacao-principal a[aria-current="location"] {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Destaque da lista de oportunidades na área do voluntário. */
+.oportunidades-disponiveis {
+	background: var(--verde-claro);
+	border: 1px solid var(--verde-petroleo);
+	border-radius: 0.5rem;
+	margin-block: 1rem;
+	padding: 0.85rem;
+}
+
+.oportunidades-disponiveis h3 {
+	color: var(--verde-petroleo);
+	margin-block-start: 0;
+}
