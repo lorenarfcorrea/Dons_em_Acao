@@ -4,7 +4,6 @@
   <img src="images/logo.png" alt="Logo Dons em Ação" width="220">
 </p>
 
-**Conectando talentos para servir com amor.**
 
 ## Acesso à aplicação
 
