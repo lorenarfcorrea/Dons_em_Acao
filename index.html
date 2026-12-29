@@ -4,14 +4,312 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dons em Ação</title>
-<link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Espaçamento entre os campos da oportunidade. */
+    #dados-oportunidade>div+div {
+    	margin-block-start: 0.75rem;
+    }
+
+    body {
+    	font-family: system-ui, sans-serif;
+    	line-height: 1.5;
+    	margin: 0;
+    }
+
+    main {
+    	max-width: 56rem;
+    	margin: auto;
+    	padding: 1rem;
+    }
+
+    fieldset {
+    	min-inline-size: 0;
+    }
+
+    label, button, input, select, textarea {
+    	max-width: 100%;
+    }
+
+    input, select, textarea, button {
+    	box-sizing: border-box;
+    	font: inherit;
+    }
+
+    article {
+    	border: 1px solid #b8b8b8;
+    	border-radius: 0.5rem;
+    	padding: 0.75rem;
+    	margin-block: 0.75rem;
+    	overflow-wrap: anywhere;
+    }
+
+    article h4 {
+    	margin-block-start: 0;
+    }
+
+    article address {
+    	font-style: normal;
+    }
+
+    .linha-horario {
+    	margin-block: 0.75rem;
+    }
+
+    .linha-horario>div+div {
+    	margin-block-start: 0.5rem;
+    }
+
+    /* Etapa 24 - Destaques das escolhas do voluntário. */
+    .escolhas-destacadas:not([hidden]) {
+    	display: flex;
+    	flex-wrap: wrap;
+    	gap: 0.5rem;
+    	list-style: none;
+    	padding: 0;
+    }
+
+    .escolhas-destacadas li {
+    	background: #e5f4eb;
+    	border: 1px solid #56826b;
+    	border-radius: 0.5rem;
+    	color: #173c29;
+    	padding: 0.4rem 0.65rem;
+    }
+
+    .escolhas-destacadas button {
+    	margin-inline-start: 0.35rem;
+    }
+
+    .confirmar-escolhas {
+    	background: #165c39;
+    	border: 1px solid #165c39;
+    	border-radius: 0.35rem;
+    	color: #fff;
+    	cursor: pointer;
+    	padding: 0.3rem 0.65rem;
+    }
+
+    .aviso-escolhas {
+    	font-weight: 600;
+    	margin-block: 0.5rem;
+    }
+
+    /* Etapa 26 - Cores da logo do Dons em Ação. */
+    :root {
+    	--azul-marinho: #062b4a;
+    	--dourado: #e8a600;
+    	--verde-petroleo: #00685f;
+    	--verde-claro: #e3f4ef;
+    	--fundo: #f8f7f1;
+    	--borda: #a0b8bd;
+    }
+
+    body {
+    	background: var(--fundo);
+    	color: var(--azul-marinho);
+    }
+
+    .marca {
+    	margin-block: 0.5rem 1rem;
+    }
+
+    .marca img {
+    	display: block;
+    	width: min(100%, 19rem);
+    	height: auto;
+    }
+
+    .navegacao-principal ul {
+    	display: flex;
+    	flex-wrap: wrap;
+    	gap: 0.6rem;
+    	list-style: none;
+    	padding: 0;
+    }
+
+    .navegacao-principal a {
+    	display: inline-flex;
+    	align-items: center;
+    	justify-content: center;
+    	min-height: 2.75rem;
+    	box-sizing: border-box;
+    	background: var(--azul-marinho);
+    	border: 1px solid var(--azul-marinho);
+    	border-radius: 0.5rem;
+    	box-shadow: 0 2px 5px rgb(6 43 74/ 20%);
+    	color: #fff;
+    	font-size: 1.1rem;
+    	font-weight: 700;
+    	padding: 0.55rem 1.05rem;
+    	text-align: center;
+    	text-decoration: none;
+    }
+
+    .navegacao-principal a:hover {
+    	text-decoration: underline;
+    	text-underline-offset: 0.18em;
+    }
+
+    #descricao-oportunidade {
+    	display: block;
+    	width: 34rem;
+    	margin-block-start: 0.25rem;
+    }
+
+    .navegacao-principal li+li a {
+    	background: var(--dourado);
+    	color: var(--azul-marinho);
+    }
+
+    fieldset, article {
+    	background: #fff;
+    	border-color: var(--borda);
+    }
+
+    article {
+    	border-inline-start: 0.3rem solid var(--dourado);
+    }
+
+    button {
+    	background: #fff;
+    	border: 1px solid var(--verde-petroleo);
+    	border-radius: 0.35rem;
+    	color: var(--verde-petroleo);
+    	padding: 0.25rem 0.55rem;
+    }
+
+    button:enabled {
+    	cursor: pointer;
+    }
+
+    button:disabled {
+    	border-color: var(--borda);
+    	color: #536671;
+    }
+
+    .escolhas-destacadas li {
+    	background: var(--verde-claro);
+    	border-color: var(--verde-petroleo);
+    	color: var(--azul-marinho);
+    }
+
+    .confirmar-escolhas {
+    	background: var(--verde-petroleo);
+    	border-color: var(--verde-petroleo);
+    	color: #fff;
+    }
+
+    .aviso-escolhas {
+    	color: var(--verde-petroleo);
+    }
+
+    :focus-visible {
+    	outline: 3px solid var(--azul-marinho);
+    	outline-offset: 3px;
+    }
+
+    /* Mantém o seletor e o botão de adicionar na mesma linha. */
+    .seletor-habilidade-voluntario {
+    	display: grid;
+    	grid-template-columns: minmax(0, 1fr) auto;
+    	align-items: center;
+    	gap: 0.35rem 0.5rem;
+    	max-width: 38rem;
+    }
+
+    .seletor-habilidade-voluntario label {
+    	grid-column: 1/-1;
+    }
+
+    .seletor-habilidade-voluntario select {
+    	width: 100%;
+    	min-width: 0;
+    }
+
+    /* As cores dos atalhos também identificam as áreas dos formulários. */
+    #voluntario {
+    	--cor-area: var(--azul-marinho);
+    	--fundo-area: #edf3f8;
+    }
+
+    #solicitante {
+    	--cor-area: #8a5600;
+    	--fundo-area: #fff6df;
+    }
+
+    #voluntario, #solicitante {
+    	background: var(--fundo-area);
+    	border: 1px solid var(--cor-area);
+    	border-inline-start-width: 0.35rem;
+    	border-radius: 0.6rem;
+    	margin-block: 1.25rem;
+    	padding: clamp(0.75rem, 3vw, 1.25rem);
+    }
+
+    #voluntario>h2, #solicitante>h2 {
+    	color: var(--cor-area);
+    	margin-block-start: 0;
+    }
+
+    #voluntario fieldset, #solicitante fieldset, #voluntario article,
+    	#solicitante article {
+    	border-color: var(--cor-area);
+    }
+
+    #voluntario legend, #solicitante legend {
+    	color: var(--cor-area);
+    }
+
+    #voluntario button:enabled:not(.confirmar-escolhas), #solicitante button:enabled:not(.confirmar-escolhas)
+    	{
+    	border-color: var(--cor-area);
+    	color: var(--cor-area);
+    }
+
+    #voluntario .confirmar-escolhas, #solicitante .confirmar-escolhas {
+    	background: var(--verde-petroleo);
+    	border-color: var(--verde-petroleo);
+    	color: #fff;
+    }
+
+    #voluntario .escolhas-destacadas li, #solicitante .escolhas-destacadas li
+    	{
+    	background: var(--verde-claro);
+    	border-color: var(--verde-petroleo);
+    }
+
+    #voluntario .aviso-escolhas, #solicitante .aviso-escolhas {
+    	color: var(--verde-petroleo);
+    }
+
+    /* Destaca o atalho da área que está aberta. */
+    .navegacao-principal a[aria-current="location"] {
+    	text-decoration: underline;
+    	text-underline-offset: 0.2em;
+    }
+
+    /* Destaque da lista de oportunidades na área do voluntário. */
+    .oportunidades-disponiveis {
+    	background: var(--verde-claro);
+    	border: 1px solid var(--verde-petroleo);
+    	border-radius: 0.5rem;
+    	margin-block: 1rem;
+    	padding: 0.85rem;
+    }
+
+    .oportunidades-disponiveis h3 {
+    	color: var(--verde-petroleo);
+    	margin-block-start: 0;
+    }
+  </style>
 </head>
 <body>
 
 	<main>
 		<!-- Etapa 1 - Tela inicial e navegação -->
 		<h1 class="marca">
-			<img src="images/logo.png" width="1580" height="1002"
+			<img src="Logo%20fundo%20transparente.png"
+				onerror="this.onerror=null; this.src='images/logo.png';" width="1580" height="1002"
 				alt="Dons em Ação. Conectando talentos para servir com amor.">
 		</h1>
 		<p>Encontre oportunidades para ajudar ou convide voluntários para
@@ -32,7 +330,7 @@
 			<section id="perfil-voluntario" aria-labelledby="titulo-perfil">
 				<h2 id="titulo-perfil">Meu perfil de voluntário</h2>
 
-				<p>Selecione um perfil existente ou cadastre um novo voluntário.</p>
+				<p><button type="button" id="novo-voluntario" class="confirmar-escolhas">Novo voluntário</button></p>
 
 				<p>
 					<label for="selecionar-perfil">Perfil em uso</label> <select
@@ -41,7 +339,7 @@
 					</select>
 				</p>
 
-				<form id="formulario-perfil">
+				<form id="formulario-perfil" novalidate>
 					<p>
 						<label for="nome-voluntario">Nome e Sobrenome</label> <input
 							id="nome-voluntario" type="text" required>
@@ -486,9 +784,9 @@
 			</fieldset>
 
 			<!-- Etapa 6 - Cidade do voluntário -->
-			<div style="margin-block: 1rem;">
-				<label for="cidade-voluntario"><strong>Qual é a sua
-						cidade?</strong></label> <select id="cidade-voluntario" name="cidade-voluntario">
+			<div style="margin-block: 2rem;">
+				<label for="cidade-voluntario" style="display: block; margin-bottom: 0.75rem;"><strong>Qual é a sua
+						cidade? (obrigatório)</strong></label> <select id="cidade-voluntario" name="cidade-voluntario" required>
 					<option value="">Selecione sua cidade</option>
 					<option value="newark-nj">Newark (NJ)</option>
 					<option value="east-newark-nj">East Newark (NJ)</option>
@@ -555,8 +853,7 @@
 
 			<!-- Salvar o cadastro completo do voluntário -->
 			<p>
-				<button type="submit" form="formulario-perfil">Salvar
-					perfil</button>
+				<button type="submit" form="formulario-perfil" class="confirmar-escolhas">Concluir Cadastro</button>
 			</p>
 
 			<p id="aviso-perfil" role="status"></p>
@@ -583,8 +880,26 @@
 			<h2>Busco voluntários</h2>
 			<p>Publique uma oportunidade para sua atividade.</p>
 
+			<!-- Perfil do solicitante -->
+			<section aria-labelledby="titulo-perfil-solicitante">
+				<h2 id="titulo-perfil-solicitante">Meu perfil de solicitante</h2>
+				<p>
+					<button type="button" id="novo-solicitante" class="confirmar-escolhas">Novo solicitante</button>
+				</p>
+				<p>
+					<label for="selecionar-solicitante">Perfil em uso</label>
+					<select id="selecionar-solicitante">
+						<option value="">Todos os solicitantes</option>
+					</select>
+				</p>
+				<section id="dados-solicitante-selecionado" aria-live="polite" hidden>
+					<h3>Dados do solicitante</h3>
+					<div id="resumo-solicitante"></div>
+				</section>
+			</section>
+
 			<!-- Etapa 18 - Formulário e revisão da oportunidade -->
-			<form id="formulario-oportunidade" method="post">
+			<form id="formulario-oportunidade" method="post" novalidate>
 				<!-- Etapa 13 - Dados básicos da oportunidade -->
 				<fieldset id="dados-oportunidade">
 					<legend>
@@ -636,6 +951,10 @@
 						<label for="endereco-oportunidade">Endereço do local</label> <input
 							type="text" id="endereco-oportunidade"
 							name="endereco-oportunidade" required>
+						<p>
+							<button type="button" id="confirmar-localidade" class="confirmar-escolhas">Confirmar localidade</button>
+						</p>
+						<p id="aviso-localidade" class="aviso-escolhas" role="status"></p>
 					</div>
 
 					<!-- Etapa 16 - Horário e quantidade de voluntários -->
@@ -707,7 +1026,8 @@
 				</fieldset>
 
 				<p>
-					<button type="submit">Revisar oportunidade</button>
+					<button type="submit" class="confirmar-escolhas">Concluir Cadastro</button>
+					<p id="aviso-cadastro-vaga" role="status"></p>
 				</p>
 			</form>
 
@@ -735,6 +1055,22 @@
 			<!-- Etapa 28 - Relatórios de voluntários e buscas -->
 			<section aria-labelledby="titulo-relatorios">
 				<h3 id="titulo-relatorios">Relatórios</h3>
+
+				<!-- Resumo dos indicadores do aplicativo -->
+				<fieldset>
+					<legend><strong>Indicadores gerais</strong></legend>
+					<p id="indicador-voluntarios"></p>
+					<p id="indicador-oportunidades"></p>
+					<p id="indicador-buscas"></p>
+				</fieldset>
+
+				<p>Importe os arquivos CSV de voluntários ou de buscas exportados pelo aplicativo.</p>
+				<p>
+					<label for="importar-csv">Arquivo CSV</label>
+					<input type="file" id="importar-csv" accept=".csv,text/csv" multiple>
+					<button type="button" id="botao-importar-csv">Importar CSV</button>
+				</p>
+				<p id="aviso-importacao" role="status"></p>
 				<h4>Voluntários cadastrados</h4>
 				<p id="total-voluntarios"></p>
 				<ul id="relatorio-voluntarios"></ul>
@@ -759,6 +1095,1513 @@
 	</main>
 
 	<!-- Lógica da página: filtros, cadastro e acompanhamento -->
-	<script src="js/script.js"></script>
+	<script>
+    // Etapa 12 - Seletor agrupado e lista de habilidades escolhidas.
+    const seletorHabilidade = document.getElementById('habilidade-disponivel');
+
+    // Etapa 14 - Reutiliza as opções agrupadas no formulário da vaga.
+    const habilidadeProcurada = document.getElementById('habilidade-procurada');
+    const opcoesDaVaga = seletorHabilidade.cloneNode(true);
+    habilidadeProcurada.append(...opcoesDaVaga.querySelectorAll('optgroup'));
+    habilidadeProcurada.value = '';
+
+    const botaoAdicionar = document.getElementById('adicionar-habilidade');
+    const listaHabilidades = document.getElementById('habilidades-selecionadas');
+    const habilidadesSelecionadas = new Set();
+
+    seletorHabilidade.addEventListener('change', () => {
+        botaoAdicionar.disabled = seletorHabilidade.value === '';
+    });
+
+    botaoAdicionar.addEventListener('click', () => {
+        const opcao = seletorHabilidade.selectedOptions[0];
+        if (!opcao || !opcao.value || habilidadesSelecionadas.has(opcao.value)) {
+            return;
+        }
+
+        habilidadesSelecionadas.add(opcao.value);
+        opcao.disabled = true;
+
+        const item = document.createElement('li');
+        const remover = document.createElement('button');
+        remover.type = 'button';
+        remover.textContent = 'Remover';
+        remover.setAttribute('aria-label', 'Remover ' + opcao.textContent);
+        remover.addEventListener('click', () => {
+            habilidadesSelecionadas.delete(opcao.value);
+            opcao.disabled = false;
+            item.remove();
+            seletorHabilidade.focus();
+            filtrarVagas();
+        });
+
+        item.append(opcao.textContent + ' ', remover);
+        listaHabilidades.append(item);
+        seletorHabilidade.value = '';
+        botaoAdicionar.disabled = true;
+        seletorHabilidade.focus();
+        filtrarVagas();
+    });
+
+
+    // Etapa 7 - Adiciona e remove linhas no seletor de disponibilidade.
+    const diasDisponiveis = document.getElementById('dias-disponiveis');
+    const modeloDia = document.getElementById('modelo-dia-disponivel');
+
+    // Horários de 30 em 30 minutos para voluntários e solicitantes.
+    const seletoresDeHorario = [
+        ...modeloDia.content.querySelectorAll('select[name="inicio-disponivel"], select[name="fim-disponivel"]'),
+        document.getElementById('inicio-oportunidade'),
+        document.getElementById('fim-oportunidade'),
+        document.getElementById('hora-prazo-oportunidade')
+    ];
+
+    seletoresDeHorario.forEach(seletor => {
+        for (let intervalo = 0;intervalo < 48;intervalo++) {
+            const hora = Math.floor(intervalo / 2);
+            const minutos = intervalo % 2 === 0 ? '00' : '30';
+            const periodo = hora < 12 ? 'AM' : 'PM';
+            const valor = String(hora).padStart(2, '0') + ':' + minutos;
+            const rotulo = (hora % 12 || 12) + ':' + minutos + ' ' + periodo;
+            seletor.add(new Option(rotulo, valor));
+        }
+    });
+
+    const botaoAdicionarDia = document.getElementById('adicionar-dia');
+
+    function adicionarDia(removivel, focar = removivel) {
+        const linha = modeloDia.content.firstElementChild.cloneNode(true);
+        const seletorDia = linha.querySelector('[name="dia-disponivel"]');
+        const botaoRemover = linha.querySelector('button');
+        botaoRemover.hidden = !removivel;
+        botaoRemover.addEventListener('click', () => {
+            linha.remove();
+            botaoAdicionarDia.focus();
+            filtrarVagas();
+        });
+
+        diasDisponiveis.append(linha);
+        if (focar) {
+            seletorDia.focus();
+        }
+    }
+
+    adicionarDia(false);
+    botaoAdicionarDia.addEventListener('click', () => adicionarDia(true));
+    diasDisponiveis.addEventListener('change', filtrarVagas);
+
+    // Etapa 8 - Compara os horários disponíveis com a faixa de cada vaga.
+    function obterFaixasDisponiveis() {
+        return Array.from(diasDisponiveis.children, linha => ({
+            dia: linha.querySelector('[name="dia-disponivel"]').value,
+            inicio: linha.querySelector('[name="inicio-disponivel"]').value,
+            fim: linha.querySelector('[name="fim-disponivel"]').value
+        }));
+    }
+
+    // Etapa 9 - Filtra pela cidade selecionada.
+    const cidadeVoluntario = document.getElementById('cidade-voluntario');
+
+    // Etapa 15 - Reutiliza a lista de cidades no cadastro da vaga.
+    const cidadeOportunidade = document.getElementById('cidade-oportunidade');
+    const opcoesDeCidade = cidadeVoluntario.cloneNode(true);
+    opcoesDeCidade.options[0].textContent = 'Selecione a cidade da atividade';
+    cidadeOportunidade.replaceChildren(...opcoesDeCidade.children);
+    cidadeOportunidade.value = '';
+
+    cidadeVoluntario.addEventListener('change', filtrarVagas);
+
+    // Etapa 10 - Divisas cadastradas para o filtro de cidades.
+    const divisasMunicipais = [
+        ['newark-nj', 'east-newark-nj'],
+        ['newark-nj', 'harrison-nj'],
+        ['newark-nj', 'kearny-nj'],
+        ['newark-nj', 'east-orange-nj'],
+        ['newark-nj', 'irvington-nj'],
+        ['newark-nj', 'hillside-nj'],
+        ['newark-nj', 'belleville-nj'],
+        ['newark-nj', 'south-orange-nj'],
+        ['newark-nj', 'bloomfield-nj'],
+        ['newark-nj', 'jersey-city-nj'],
+        ['newark-nj', 'maplewood-nj'],
+        ['newark-nj', 'elizabeth-nj'],
+        ['harrison-nj', 'kearny-nj']
+    ];
+
+    // Etapa 19 - Armazenamento dos dados neste navegador.
+    const pegar = id => document.getElementById(id);
+    const chaveDados = 'dons-em-acao-demo-v2';
+    const formularioVaga = pegar('formulario-oportunidade');
+    const listaPublica = pegar('lista-oportunidades');
+    const painelVagas = pegar('painel-vagas');
+    const painelVoluntario = pegar('painel-voluntario');
+    const linhaInicial = pegar('horario-inicial');
+    const horariosExtras = pegar('horarios-extras');
+    const modeloHorarioVaga = linhaInicial.cloneNode(true);
+    const nomesDias = Object.fromEntries(
+        Array.from(pegar('dia-oportunidade').options, opcao => [opcao.value, opcao.textContent])
+    );
+    let dadosLocais = { perfil: null, solicitanteEmUso: '', perfis: [], vagas: [], pedidos: [], buscas: [] };
+    try {
+        // Limpa a chave de armazenamento desativada.
+        localStorage.removeItem('dons-em-acao-demo-v1');
+        const registro = localStorage.getItem(chaveDados);
+        if (registro) {
+            dadosLocais = { ...dadosLocais, ...JSON.parse(registro) };
+            // Mantém o perfil e os pedidos já cadastrados na versão anterior.
+            if (dadosLocais.perfil && !dadosLocais.perfil.id) {
+                dadosLocais.perfil.id = criarIdPerfil();
+                dadosLocais.perfis.push(dadosLocais.perfil);
+                dadosLocais.pedidos.forEach(pedido => {
+                    pedido.perfilId = dadosLocais.perfil.id;
+                });
+            }
+        }
+    } catch {
+        pegar('aviso-armazenamento').textContent = 'O armazenamento deste navegador está indisponível.';
+    }
+
+    function salvarDados() {
+        try {
+            localStorage.setItem(chaveDados, JSON.stringify(dadosLocais));
+        } catch {
+            pegar('aviso-armazenamento').textContent = 'As mudanças ficam disponíveis até você fechar ou atualizar a página.';
+        }
+        atualizarPaineis();
+    }
+
+    function criarElemento(tag, texto = '') {
+        const elemento = document.createElement(tag);
+        elemento.textContent = texto;
+        return elemento;
+    }
+
+    function criarBotao(texto, acao) {
+        const botao = criarElemento('button', texto);
+        botao.type = 'button';
+        botao.addEventListener('click', acao);
+        return botao;
+    }
+
+    function nomeOpcao(seletor, valor) {
+        return Array.from(seletor.options).find(opcao => opcao.value === valor)?.textContent ?? valor;
+    }
+
+    function textoHorario(horario) {
+        const seletor = pegar('inicio-oportunidade');
+        return nomesDias[horario.dia] + ', das ' + nomeOpcao(seletor, horario.inicio)
+            + ' às ' + nomeOpcao(seletor, horario.fim);
+    }
+
+    function textoPrazo(vaga) {
+        return vaga.dataPrazo.split('-').reverse().join('/') + ', às '
+            + nomeOpcao(pegar('hora-prazo-oportunidade'), vaga.horaPrazo);
+    }
+
+    function cidadesCompativeis(origem, destino) {
+        return !origem || origem === destino || divisasMunicipais.some(divisa =>
+            divisa.includes(origem) && divisa.includes(destino)
+        );
+    }
+
+    // Encontra o período em comum entre a vaga e a disponibilidade.
+    function periodosCompativeis(faixas, horario) {
+        const periodos = [];
+        for (const faixa of faixas) {
+            if (faixa.dia !== horario.dia || !faixa.inicio || !faixa.fim) {
+                continue;
+            }
+
+            const inicio = faixa.inicio > horario.inicio ? faixa.inicio : horario.inicio;
+            const fim = faixa.fim < horario.fim ? faixa.fim : horario.fim;
+            if (inicio < fim) {
+                periodos.push({ dia: horario.dia, inicio, fim });
+            }
+        }
+
+        // Une faixas consecutivas ou sobrepostas, sem contar o mesmo tempo duas vezes.
+        periodos.sort((a, b) => a.inicio.localeCompare(b.inicio));
+        const unidos = [];
+        for (const periodo of periodos) {
+            const ultimo = unidos[unidos.length - 1];
+            if (ultimo && periodo.inicio <= ultimo.fim) {
+                if (periodo.fim > ultimo.fim) {
+                    ultimo.fim = periodo.fim;
+                }
+            } else {
+                unidos.push(periodo);
+            }
+        }
+        return unidos;
+    }
+
+    function cobreFaixa(periodos, horario) {
+        return periodos.length === 1 && periodos[0].inicio === horario.inicio
+            && periodos[0].fim === horario.fim && periodos[0].dia === horario.dia;
+    }
+
+    function textoCompatibilidade(periodos, horario) {
+        const tipo = cobreFaixa(periodos, horario) ? 'Compatibilidade total' : 'Compatibilidade parcial';
+        return tipo + ' · Pode ajudar: ' + periodos.map(textoHorario).join(' / ');
+    }
+
+    function prazoPassou(vaga) {
+        return new Date(vaga.dataPrazo + 'T' + vaga.horaPrazo).getTime() <= Date.now();
+    }
+
+    function confirmados(vaga, indice) {
+        return dadosLocais.pedidos.filter(pedido => pedido.vaga === vaga.id
+            && pedido.indice === indice && pedido.situacao === 'Aceito').length;
+    }
+
+    function horarioAberto(vaga, indice) {
+        return !vaga.cancelada && !prazoPassou(vaga)
+            && confirmados(vaga, indice) < vaga.horarios[indice].quantidade;
+    }
+
+    // Etapa 20 - Salva o perfil do voluntário a partir dos filtros escolhidos.
+    pegar('formulario-perfil').addEventListener('submit', evento => {
+        evento.preventDefault();
+        const nome = pegar('nome-voluntario').value.trim();
+        const outra = pegar('outra-habilidade').value.trim();
+        const faixas = obterFaixasDisponiveis().filter(faixa => faixa.dia || faixa.inicio || faixa.fim);
+        const pendencias = [];
+        if (!nome) {
+            pendencias.push('Nome e Sobrenome');
+        }
+        if (!cidadeVoluntario.value) {
+            pendencias.push('Cidade do voluntário');
+        }
+        if (!habilidadesSelecionadas.size && !outra) {
+            pendencias.push('Pelo menos uma habilidade');
+        }
+        if (!faixas.length || faixas.some(faixa =>
+            !faixa.dia || !faixa.inicio || !faixa.fim || faixa.inicio >= faixa.fim)) {
+            pendencias.push('Dia e horário de início e fim válidos');
+        }
+
+        if (pendencias.length) {
+            pegar('aviso-perfil').textContent = 'Preencha antes de concluir: ' + pendencias.join('; ') + '.';
+            return;
+        }
+
+        const id = dadosLocais.perfil?.id ?? criarIdPerfil();
+        dadosLocais.perfil = {
+            id,
+            nome, outra, cidade: cidadeVoluntario.value,
+            habilidades: Array.from(habilidadesSelecionadas),
+            faixas, recebeConvites: pegar('receber-convites').checked
+        };
+        const indice = dadosLocais.perfis.findIndex(perfil => perfil.id === id);
+        if (indice === -1) {
+            dadosLocais.perfis.push(dadosLocais.perfil);
+        } else {
+            dadosLocais.perfis[indice] = dadosLocais.perfil;
+        }
+        salvarDados();
+        pegar('aviso-perfil').textContent = 'Cadastro concluído! Perfil do voluntário salvo com sucesso.';
+    });
+
+    function carregarPerfil() {
+        const perfil = dadosLocais.perfil;
+        if (!perfil) {
+            return;
+        }
+
+        pegar('nome-voluntario').value = perfil.nome;
+        pegar('outra-habilidade').value = perfil.outra;
+        pegar('receber-convites').checked = perfil.recebeConvites;
+        cidadeVoluntario.value = perfil.cidade;
+        perfil.habilidades.forEach(habilidade => {
+            seletorHabilidade.value = habilidade;
+            botaoAdicionar.disabled = false;
+            botaoAdicionar.click();
+        });
+        perfil.faixas.forEach((faixa, indice) => {
+            if (indice > 0) {
+                adicionarDia(true, false);
+            }
+            const linha = diasDisponiveis.children[indice];
+            linha.querySelector('[name="dia-disponivel"]').value = faixa.dia;
+            linha.querySelector('[name="inicio-disponivel"]').value = faixa.inicio;
+            linha.querySelector('[name="fim-disponivel"]').value = faixa.fim;
+        });
+    }
+
+    // Etapas 16 e 18 - Horários adicionais e conferência antes de publicar.
+    const revisao = pegar('revisao-oportunidade');
+    const resumo = pegar('resumo-oportunidade');
+    let vagaEmRevisao = null;
+    let vagaEmEdicao = null;
+    let numeroDoHorario = 0;
+
+    function adicionarHorarioVaga(faixa) {
+        const linha = modeloHorarioVaga.cloneNode(true);
+        linha.removeAttribute('id');
+        numeroDoHorario += 1;
+        linha.querySelectorAll('label').forEach(rotulo => {
+            rotulo.htmlFor += '-' + numeroDoHorario;
+        });
+        linha.querySelectorAll('input, select').forEach(campo => {
+            campo.id += '-' + numeroDoHorario;
+        });
+        linha.append(criarBotao('Remover horário', () => {
+            linha.remove();
+            limparConfirmacaoHorariosDaVaga();
+            invalidarRevisao();
+            pegar('adicionar-horario-vaga').focus();
+        }));
+        horariosExtras.append(linha);
+        if (faixa) {
+            preencherHorario(linha, faixa);
+        } else {
+            linha.querySelector('select').focus();
+        }
+    }
+
+    function preencherHorario(linha, horario) {
+        linha.querySelector('[name="dia-oportunidade"]').value = horario.dia;
+        linha.querySelector('[name="inicio-oportunidade"]').value = horario.inicio;
+        linha.querySelector('[name="fim-oportunidade"]').value = horario.fim;
+        linha.querySelector('[name="quantidade-voluntarios"]').value = horario.quantidade;
+    }
+
+    function invalidarRevisao() {
+        vagaEmRevisao = null;
+        revisao.hidden = true;
+        formularioVaga.querySelectorAll('input, select, textarea').forEach(campo => campo.setCustomValidity(''));
+    }
+
+    formularioVaga.addEventListener('input', invalidarRevisao);
+
+    // Confirma a cidade e o endereço antes de concluir o cadastro.
+    const enderecoLocal = pegar('endereco-oportunidade');
+    const avisoLocalidade = pegar('aviso-localidade');
+
+    function limparAvisoLocalidade() {
+        avisoLocalidade.textContent = '';
+    }
+
+    cidadeOportunidade.addEventListener('change', limparAvisoLocalidade);
+    enderecoLocal.addEventListener('input', limparAvisoLocalidade);
+
+    pegar('confirmar-localidade').addEventListener('click', () => {
+        if (!cidadeOportunidade.value || !enderecoLocal.value.trim()) {
+            if (!cidadeOportunidade.value && !enderecoLocal.value.trim()) {
+                avisoLocalidade.textContent = 'Preencha a cidade e o endereço do local.';
+            } else if (!cidadeOportunidade.value) {
+                avisoLocalidade.textContent = 'Selecione a cidade da atividade.';
+            } else {
+                avisoLocalidade.textContent = 'Preencha o endereço do local.';
+            }
+            (!cidadeOportunidade.value ? cidadeOportunidade : enderecoLocal).focus();
+            return;
+        }
+        avisoLocalidade.textContent = 'Localidade confirmada: ' +
+            nomeOpcao(cidadeOportunidade, cidadeOportunidade.value) + ' — ' + enderecoLocal.value.trim();
+    });
+    pegar('adicionar-horario-vaga').addEventListener('click', () => {
+        invalidarRevisao();
+        limparConfirmacaoHorariosDaVaga();
+        adicionarHorarioVaga();
+    });
+
+    formularioVaga.addEventListener('submit', evento => {
+        evento.preventDefault();
+        invalidarRevisao();
+        const aviso = pegar('aviso-cadastro-vaga');
+        aviso.textContent = '';
+        const pendencias = [];
+        for (const campo of formularioVaga.querySelectorAll('[required]')) {
+            if (!campo.value.trim() || !campo.checkValidity()) {
+                const rotulo = campo.labels[0]?.textContent.trim().replace(/\s+/g, ' ') || campo.name;
+                pendencias.push(rotulo);
+            }
+        }
+        if (habilidadeProcurada.value) {
+            adicionarHabilidadeDaVaga.click();
+        }
+        if (!habilidadesDaVaga.size) {
+            pendencias.push('Habilidade procurada');
+        }
+
+        if (pendencias.length) {
+            aviso.textContent = 'Preencha antes de concluir: ' + [...new Set(pendencias)].join('; ') + '.';
+            return;
+        }
+
+        const horarios = obterHorariosDaVaga();
+        if (!horarios) {
+            aviso.textContent = 'Confira os horários da atividade: o fim deve ser depois do início.';
+            return;
+        }
+
+        const vaga = {
+            id: vagaEmEdicao?.id ?? (globalThis.crypto?.randomUUID?.() ?? ('vaga-' + Date.now())),
+            responsavel: pegar('responsavel-oportunidade').value.trim(),
+            titulo: pegar('titulo-oportunidade').value.trim(),
+            descricao: pegar('descricao-oportunidade').value.trim(),
+            habilidades: Array.from(habilidadesDaVaga),
+            cidade: cidadeOportunidade.value,
+            endereco: pegar('endereco-oportunidade').value.trim(),
+            dataPrazo: pegar('data-prazo-oportunidade').value,
+            horaPrazo: pegar('hora-prazo-oportunidade').value,
+            horarios
+        };
+
+        if (prazoPassou(vaga)) {
+            const data = pegar('data-prazo-oportunidade');
+            data.setCustomValidity('Escolha um prazo futuro para formar a equipe.');
+            data.reportValidity();
+            aviso.textContent = 'Informe uma data e um horário limite no futuro.';
+            return;
+        }
+
+        const linhas = [
+            ['Título', vaga.titulo], ['Responsável', vaga.responsavel], ['Descrição', vaga.descricao],
+            ['Habilidades', habilidadesDe(vaga).map(valor => nomeOpcao(habilidadeProcurada, valor)).join(', ')],
+            ['Cidade', nomeOpcao(cidadeOportunidade, vaga.cidade)],
+            ['Endereço', vaga.endereco], ['Prazo', textoPrazo(vaga)],
+            ...horarios.map(horario => ['Horário', textoHorario(horario) + ' · ' + horario.quantidade + ' vaga(s)'])
+        ];
+        resumo.replaceChildren();
+        linhas.forEach(([rotulo, valor]) => resumo.append(criarElemento('dt', rotulo), criarElemento('dd', valor)));
+        vagaEmRevisao = vaga;
+        revisao.hidden = false;
+        pegar('publicar-oportunidade').textContent = vagaEmEdicao ? 'Salvar alterações' : 'Publicar oportunidade';
+        aviso.textContent = 'Dados preenchidos. Confira o resumo e publique para concluir.';
+        pegar('titulo-revisao').focus();
+    });
+
+    function limparFormularioVaga() {
+        limparAvisoLocalidade();
+        pegar('aviso-cadastro-vaga').textContent = '';
+        formularioVaga.reset();
+        pegar('responsavel-oportunidade').value = dadosLocais.solicitanteEmUso;
+        horariosExtras.replaceChildren();
+        habilidadesDaVaga.clear();
+        mostrarHabilidadesDaVaga();
+        adicionarHabilidadeDaVaga.disabled = true;
+        avisoHabilidadesDaVaga.textContent = '';
+        limparConfirmacaoHorariosDaVaga();
+        vagaEmEdicao = null;
+        pegar('cancelar-edicao').hidden = true;
+        invalidarRevisao();
+    }
+
+    pegar('cancelar-edicao').addEventListener('click', limparFormularioVaga);
+    pegar('publicar-oportunidade').addEventListener('click', () => {
+        const vaga = vagaEmRevisao;
+        if (!vaga) {
+            return;
+        }
+
+        if (prazoPassou(vaga)) {
+            pegar('aviso-vaga').textContent = 'O prazo passou. Atualize o prazo e revise novamente.';
+            invalidarRevisao();
+            return;
+        }
+
+        if (vagaEmEdicao) {
+            atualizarPedidosDaVaga(vagaEmEdicao, vaga);
+            dadosLocais.vagas = dadosLocais.vagas.map(item => item.id === vaga.id ? vaga : item);
+        } else {
+            dadosLocais.vagas.push(vaga);
+        }
+        dadosLocais.solicitanteEmUso = vaga.responsavel;
+        pegar('aviso-vaga').textContent = vagaEmEdicao ? 'Alterações salvas.' : 'Cadastro concluído! Oportunidade publicada com sucesso.';
+        limparFormularioVaga();
+        salvarDados();
+    });
+
+    function editarVaga(vaga) {
+        dadosLocais.solicitanteEmUso = vaga.responsavel;
+        limparFormularioVaga();
+        atualizarPaineis();
+        vagaEmEdicao = vaga;
+        pegar('responsavel-oportunidade').value = vaga.responsavel;
+        pegar('titulo-oportunidade').value = vaga.titulo;
+        pegar('descricao-oportunidade').value = vaga.descricao;
+        habilidadesDe(vaga).forEach(valor => habilidadesDaVaga.add(valor));
+        mostrarHabilidadesDaVaga();
+        cidadeOportunidade.value = vaga.cidade;
+        pegar('endereco-oportunidade').value = vaga.endereco;
+        pegar('data-prazo-oportunidade').value = vaga.dataPrazo;
+        pegar('hora-prazo-oportunidade').value = vaga.horaPrazo;
+        preencherHorario(linhaInicial, vaga.horarios[0]);
+        vaga.horarios.slice(1).forEach(adicionarHorarioVaga);
+        pegar('cancelar-edicao').hidden = false;
+        pegar('titulo-oportunidade').focus();
+    }
+
+    // Etapas 21 e 22 - Busca, interesse, convite e aceite por horário.
+    function filtrarVagas() {
+        const faixas = obterFaixasDisponiveis();
+        const informouHorario = faixas.some(faixa => faixa.inicio || faixa.fim);
+        listaPublica.replaceChildren();
+        for (const vaga of dadosLocais.vagas) {
+            if (!cidadesCompativeis(cidadeVoluntario.value, vaga.cidade)
+                || (habilidadesSelecionadas.size && !habilidadesDe(vaga).some(valor => habilidadesSelecionadas.has(valor)))) {
+                continue;
+            }
+
+            const abertos = vaga.horarios
+                .map((horario, indice) => ({ horario, indice }))
+                .filter(({ indice }) => horarioAberto(vaga, indice));
+            const compativeis = abertos.map(item => ({
+                ...item,
+                periodos: periodosCompativeis(faixas, item.horario)
+            })).filter(item => !informouHorario || item.periodos.length > 0);
+            if (!compativeis.length) {
+                continue;
+            }
+
+            const cartao = criarElemento('article');
+            cartao.append(
+                criarElemento('h4', vaga.titulo),
+                criarElemento('p', vaga.responsavel + ' · ' + nomeOpcao(cidadeVoluntario, vaga.cidade))
+            );
+            const nomes = habilidadesDe(vaga).map(valor => nomeOpcao(habilidadeProcurada, valor));
+            cartao.append(criarElemento('p', 'Habilidades procuradas: ' + nomes.join(', ')));
+            if (vaga.descricao) {
+                cartao.append(criarElemento('p', vaga.descricao));
+            }
+            if (informouHorario) {
+                const total = compativeis.length === abertos.length &&
+                    compativeis.every(item => cobreFaixa(item.periodos, item.horario));
+                cartao.append(criarElemento('p', total ? 'Compatibilidade total' : 'Compatibilidade parcial'));
+            }
+
+            compativeis.forEach(({ horario, indice, periodos }) => {
+                cartao.append(criarElemento('p', textoHorario(horario) + ' · '
+                    + (horario.quantidade - confirmados(vaga, indice)) + ' vaga(s) disponível(is)'));
+                if (periodos.length) {
+                    cartao.append(criarElemento('p', textoCompatibilidade(periodos, horario)));
+                }
+                if (!pedidoAtivo(vaga, indice)) {
+                    cartao.append(criarBotao('Tenho interesse neste horário', () => registrarPedido(vaga, indice, 'interesse')));
+                }
+            });
+            listaPublica.append(cartao);
+        }
+        pegar('sem-oportunidades').hidden = listaPublica.children.length > 0;
+    }
+
+    function pedidoAtivo(vaga, indice, perfil = dadosLocais.perfil) {
+        return dadosLocais.pedidos.some(pedido => pedido.vaga === vaga.id && pedido.indice === indice
+            && pedido.perfilId === perfil?.id
+            && ['Pendente', 'Aceito', 'Aguardando reconfirmação'].includes(pedido.situacao));
+    }
+
+    function registrarPedido(vaga, indice, origem, perfil = dadosLocais.perfil) {
+        if (!perfil) {
+            pegar('aviso-perfil').textContent = 'Salve seu perfil para enviar interesse.';
+            pegar('nome-voluntario').focus();
+            return;
+        }
+
+        if (!horarioAberto(vaga, indice) || pedidoAtivo(vaga, indice, perfil)) {
+            atualizarPaineis();
+            return;
+        }
+
+        const periodos = periodosCompativeis(perfil.faixas, vaga.horarios[indice]);
+        if (!periodos.length) {
+            pegar('aviso-perfil').textContent = 'O perfil salvo não tem horário compatível. Atualize e salve a disponibilidade.';
+            pegar('aviso-vaga').textContent = 'O voluntário não tem horário compatível.';
+            return;
+        }
+
+        dadosLocais.pedidos.push({
+            vaga: vaga.id, indice, origem, situacao: 'Pendente', nome: perfil.nome,
+            perfilId: perfil.id, periodos
+        });
+        salvarDados();
+        pegar(origem === 'convite' ? 'aviso-vaga' : 'aviso-perfil').textContent =
+            origem === 'convite' ? 'Convite enviado.' : 'Interesse enviado.';
+    }
+
+    function responderPedido(pedido, vaga, situacao) {
+        if (situacao === 'Aceito' && !horarioAberto(vaga, pedido.indice)) {
+            pegar('aviso-perfil').textContent = 'Este horário já foi preenchido ou saiu do prazo.';
+            pegar('aviso-vaga').textContent = 'Este horário já foi preenchido ou saiu do prazo.';
+            return;
+        }
+        pedido.situacao = situacao;
+        salvarDados();
+    }
+
+    function mostrarPedido(pedido, vaga, lado) {
+        const cartao = criarElemento('article');
+        const horario = vaga.horarios[pedido.indice];
+        const expirou = prazoPassou(vaga) && ['Pendente', 'Aguardando reconfirmação'].includes(pedido.situacao);
+        const situacao = vaga.cancelada ? 'Cancelado' : expirou ? 'Prazo encerrado' : pedido.situacao;
+        const tipo = pedido.origem === 'convite' ? 'Convite' : 'Interesse';
+        const nome = lado === 'solicitante' ? pedido.nome : vaga.titulo;
+        cartao.append(criarElemento('h4', nome), criarElemento('p', tipo + ' · ' + situacao));
+        if (horario) {
+            cartao.append(criarElemento('p', 'Horário solicitado: ' + textoHorario(horario)));
+            if (pedido.periodos?.length) {
+                cartao.append(criarElemento('p', textoCompatibilidade(pedido.periodos, horario)));
+            }
+        }
+        if (lado === 'voluntario' && situacao === 'Aceito') {
+            cartao.append(criarElemento('address', vaga.endereco + ' · ' + nomeOpcao(cidadeVoluntario, vaga.cidade)));
+        }
+
+        const aguardaResposta = situacao === 'Pendente' &&
+            ((lado === 'solicitante' && pedido.origem === 'interesse')
+                || (lado === 'voluntario' && pedido.origem === 'convite'));
+        const aguardaReconfirmacao = situacao === 'Aguardando reconfirmação' && lado === 'voluntario';
+
+        if ((aguardaResposta || aguardaReconfirmacao) && horarioAberto(vaga, pedido.indice)) {
+            cartao.append(
+                criarBotao(aguardaReconfirmacao ? 'Confirmar mudança' : 'Aceitar', () => responderPedido(pedido, vaga, 'Aceito')),
+                criarBotao('Recusar', () => responderPedido(pedido, vaga, 'Recusado'))
+            );
+        } else if (lado === 'voluntario' && (situacao === 'Aceito'
+            || (situacao === 'Pendente' && pedido.origem === 'interesse'))) {
+            cartao.append(criarBotao('Desistir', () => responderPedido(pedido, vaga, 'Retirado')));
+        }
+        return cartao;
+    }
+
+    // Etapa 23 - Painéis, prazo da equipe e reconfirmação.
+    function atualizarPedidosDaVaga(anterior, nova) {
+        const mudouLocal = anterior.cidade !== nova.cidade || anterior.endereco !== nova.endereco;
+        dadosLocais.pedidos.filter(pedido => pedido.vaga === nova.id).forEach(pedido => {
+            if (prazoPassou(anterior) && ['Pendente', 'Aguardando reconfirmação'].includes(pedido.situacao)) {
+                pedido.situacao = 'Prazo encerrado';
+                return;
+            }
+
+            const antes = anterior.horarios[pedido.indice];
+            const depois = nova.horarios[pedido.indice];
+            if (!depois) {
+                pedido.situacao = 'Cancelado';
+                return;
+            }
+            if (antes && ['Aceito', 'Pendente', 'Aguardando reconfirmação'].includes(pedido.situacao)
+                && (mudouLocal || antes.dia !== depois.dia || antes.inicio !== depois.inicio || antes.fim !== depois.fim)) {
+                const perfil = dadosLocais.perfis.find(item => item.id === pedido.perfilId);
+                const periodos = perfil ? periodosCompativeis(perfil.faixas, depois) : [];
+                pedido.periodos = periodos;
+                pedido.situacao = periodos.length && (pedido.situacao === 'Aceito' || pedido.situacao === 'Aguardando reconfirmação')
+                    ? 'Aguardando reconfirmação' : 'Cancelado';
+            }
+        });
+    }
+
+    function atualizarPaineis() {
+        painelVagas.replaceChildren();
+        painelVoluntario.replaceChildren();
+        const perfil = dadosLocais.perfil;
+
+        dadosLocais.vagas.forEach(vaga => {
+            const mostrarNoPainel = !dadosLocais.solicitanteEmUso || vaga.responsavel === dadosLocais.solicitanteEmUso;
+            const cartao = criarElemento('article');
+            const status = vaga.cancelada ? 'Cancelada' : prazoPassou(vaga) ? 'Prazo encerrado' : 'Aberta';
+            cartao.append(
+                criarElemento('h4', vaga.titulo),
+                criarElemento('p', 'Responsável: ' + vaga.responsavel),
+                criarElemento('p', status + ' · Prazo: ' + textoPrazo(vaga))
+            );
+            if (!vaga.cancelada) {
+                cartao.append(
+                    criarBotao(prazoPassou(vaga) ? 'Editar ou prorrogar prazo' : 'Editar oportunidade', () => editarVaga(vaga)),
+                    criarBotao('Cancelar oportunidade', () => {
+                        if (window.confirm('Cancelar esta oportunidade?')) {
+                            vaga.cancelada = true;
+                            if (vagaEmEdicao?.id === vaga.id) {
+                                limparFormularioVaga();
+                            }
+                            salvarDados();
+                        }
+                    })
+                );
+            }
+
+            vaga.horarios.forEach((horario, indice) => {
+                const total = confirmados(vaga, indice);
+                cartao.append(criarElemento('p', textoHorario(horario) + ' · ' + total + ' de '
+                    + horario.quantidade + ' confirmado(s)'));
+                if (!vaga.cancelada && prazoPassou(vaga) && total < horario.quantidade) {
+                    cartao.append(criarElemento('p', 'Equipe incompleta · faltam ' + (horario.quantidade - total) + '.'));
+                }
+                if (horarioAberto(vaga, indice)) {
+                    cartao.append(criarBotao('Buscar voluntários', () => registrarBusca(vaga, horario, indice)));
+                    if (buscaAberta?.vaga === vaga.id && buscaAberta.indice === indice) {
+                        cartao.append(montarBusca(buscarVoluntarios(vaga, horario), vaga, indice));
+                    }
+                }
+            });
+
+            dadosLocais.pedidos.filter(pedido => pedido.vaga === vaga.id).forEach(pedido => {
+                cartao.append(mostrarPedido(pedido, vaga, 'solicitante'));
+                if (perfil && pedido.perfilId === perfil.id) {
+                    painelVoluntario.append(mostrarPedido(pedido, vaga, 'voluntario'));
+                }
+            });
+            if (mostrarNoPainel) {
+                painelVagas.append(cartao);
+            }
+        });
+
+        if (!painelVagas.children.length) {
+            painelVagas.append(criarElemento('p', dadosLocais.solicitanteEmUso
+                ? 'Nenhuma oportunidade publicada para este solicitante. Consulte o histórico de buscas abaixo.'
+                : 'Você ainda não publicou oportunidades.'));
+        }
+        if (!painelVoluntario.children.length) {
+            painelVoluntario.append(criarElemento('p', 'Você ainda não tem interesses ou convites.'));
+        }
+        atualizarSeletorPerfil();
+        atualizarSeletorSolicitante();
+        atualizarRelatorios();
+        filtrarVagas();
+    }
+
+    // Etapa 24 - Confirma e destaca as escolhas no caminho do voluntário.
+    const avisoHabilidades = pegar('aviso-habilidades');
+    const outraHabilidade = pegar('outra-habilidade');
+    const avisoHorarios = pegar('aviso-horarios');
+    const horariosConcluidos = pegar('horarios-concluidos');
+
+    function limparConfirmacaoHabilidades() {
+        avisoHabilidades.textContent = '';
+    }
+
+    botaoAdicionar.addEventListener('click', limparConfirmacaoHabilidades);
+    listaHabilidades.addEventListener('click', limparConfirmacaoHabilidades);
+
+    // Destaca a habilidade digitada na mesma lista das opções escolhidas.
+    function mostrarOutraHabilidade() {
+        pegar('habilidade-digitada')?.remove();
+        const nome = outraHabilidade.value.trim();
+        if (!nome) {
+            return;
+        }
+
+        const item = criarElemento('li', nome);
+        item.id = 'habilidade-digitada';
+        const remover = criarBotao('Remover', () => {
+            outraHabilidade.value = '';
+            mostrarOutraHabilidade();
+            limparConfirmacaoHabilidades();
+            outraHabilidade.focus();
+        });
+        remover.setAttribute('aria-label', 'Remover ' + nome);
+        item.append(remover);
+        listaHabilidades.append(item);
+    }
+
+    outraHabilidade.addEventListener('input', () => {
+        limparConfirmacaoHabilidades();
+        mostrarOutraHabilidade();
+    });
+
+    pegar('concluir-habilidades').addEventListener('click', () => {
+        const total = habilidadesSelecionadas.size + Number(outraHabilidade.value.trim() !== '');
+        if (total === 0) {
+            avisoHabilidades.textContent = 'Adicione uma habilidade ou preencha Outra habilidade.';
+            seletorHabilidade.focus();
+            return;
+        }
+
+        avisoHabilidades.textContent = total === 1
+            ? '1 habilidade confirmada.' : total + ' habilidades confirmadas.';
+    });
+
+    function limparConfirmacaoHorarios() {
+        avisoHorarios.textContent = '';
+        horariosConcluidos.replaceChildren();
+        horariosConcluidos.hidden = true;
+    }
+
+    diasDisponiveis.addEventListener('change', limparConfirmacaoHorarios);
+    diasDisponiveis.addEventListener('click', evento => {
+        if (evento.target.closest('button')) {
+            limparConfirmacaoHorarios();
+        }
+    });
+    botaoAdicionarDia.addEventListener('click', limparConfirmacaoHorarios);
+
+    pegar('concluir-horarios').addEventListener('click', () => {
+        const faixas = obterFaixasDisponiveis().filter(faixa => faixa.dia || faixa.inicio || faixa.fim);
+        if (!faixas.length || faixas.some(faixa => !faixa.dia || !faixa.inicio || !faixa.fim || faixa.inicio >= faixa.fim)) {
+            avisoHorarios.textContent = 'Escolha um dia e preencha um início e um fim válidos para cada horário.';
+            return;
+        }
+
+        horariosConcluidos.replaceChildren(...faixas.map(faixa => criarElemento('li', textoHorario(faixa))));
+        horariosConcluidos.hidden = false;
+        avisoHorarios.textContent = faixas.length === 1
+            ? '1 horário confirmado.' : faixas.length + ' horários confirmados.';
+    });
+
+
+    // Etapa 25 - Seleção de habilidades e horários pelo solicitante.
+    const habilidadesDaVaga = new Set();
+    const listaHabilidadesDaVaga = pegar('habilidades-da-vaga');
+    const avisoHabilidadesDaVaga = pegar('aviso-habilidades-da-vaga');
+    const avisoHorariosDaVaga = pegar('aviso-horarios-da-vaga');
+    const resumoHorariosDaVaga = pegar('horarios-da-vaga');
+    const adicionarHabilidadeDaVaga = pegar('adicionar-habilidade-da-vaga');
+
+    function habilidadesDe(vaga) {
+        return vaga.habilidades ?? [vaga.habilidade];
+    }
+
+    function mostrarHabilidadesDaVaga() {
+        listaHabilidadesDaVaga.replaceChildren();
+        habilidadesDaVaga.forEach(valor => {
+            const nome = nomeOpcao(habilidadeProcurada, valor);
+            const item = criarElemento('li', nome);
+            const remover = criarBotao('Remover', () => {
+                habilidadesDaVaga.delete(valor);
+                mostrarHabilidadesDaVaga();
+                avisoHabilidadesDaVaga.textContent = '';
+                invalidarRevisao();
+                habilidadeProcurada.focus();
+            });
+            remover.setAttribute('aria-label', 'Remover ' + nome);
+            item.append(remover);
+            listaHabilidadesDaVaga.append(item);
+        });
+    }
+
+    habilidadeProcurada.addEventListener('change', () => {
+        adicionarHabilidadeDaVaga.disabled = habilidadeProcurada.value === '';
+    });
+
+    adicionarHabilidadeDaVaga.addEventListener('click', () => {
+        if (!habilidadeProcurada.value) {
+            return;
+        }
+        habilidadesDaVaga.add(habilidadeProcurada.value);
+        habilidadeProcurada.value = '';
+        adicionarHabilidadeDaVaga.disabled = true;
+        avisoHabilidadesDaVaga.textContent = '';
+        mostrarHabilidadesDaVaga();
+        invalidarRevisao();
+        habilidadeProcurada.focus();
+    });
+
+    pegar('concluir-habilidades-da-vaga').addEventListener('click', () => {
+        if (habilidadeProcurada.value) {
+            adicionarHabilidadeDaVaga.click();
+        }
+        const total = habilidadesDaVaga.size;
+        avisoHabilidadesDaVaga.textContent = total === 0
+            ? 'Adicione pelo menos uma habilidade.'
+            : total === 1 ? '1 habilidade confirmada.' : total + ' habilidades confirmadas.';
+    });
+
+    function limparConfirmacaoHorariosDaVaga() {
+        avisoHorariosDaVaga.textContent = '';
+        resumoHorariosDaVaga.replaceChildren();
+        resumoHorariosDaVaga.hidden = true;
+    }
+
+    function obterHorariosDaVaga() {
+        const horarios = [];
+        for (const linha of [linhaInicial, ...horariosExtras.children]) {
+            const dia = linha.querySelector('[name="dia-oportunidade"]');
+            const inicio = linha.querySelector('[name="inicio-oportunidade"]');
+            const fim = linha.querySelector('[name="fim-oportunidade"]');
+            const quantidade = linha.querySelector('[name="quantidade-voluntarios"]');
+            fim.setCustomValidity('');
+            if (![dia, inicio, fim, quantidade].every(campo => campo.reportValidity())) {
+                return null;
+            }
+            if (fim.value <= inicio.value) {
+                fim.setCustomValidity('Escolha um horário de fim posterior ao de início.');
+                fim.reportValidity();
+                return null;
+            }
+            horarios.push({
+                dia: dia.value,
+                inicio: inicio.value,
+                fim: fim.value,
+                quantidade: Number(quantidade.value)
+            });
+        }
+        return horarios;
+    }
+
+    formularioVaga.addEventListener('input', evento => {
+        if (evento.target.closest('.linha-horario')) {
+            limparConfirmacaoHorariosDaVaga();
+        }
+    });
+
+    pegar('concluir-horarios-da-vaga').addEventListener('click', () => {
+        limparConfirmacaoHorariosDaVaga();
+        const horarios = obterHorariosDaVaga();
+        if (!horarios) {
+            avisoHorariosDaVaga.textContent = 'Preencha todos os dados de cada horário.';
+            return;
+        }
+        resumoHorariosDaVaga.replaceChildren(...horarios.map(horario =>
+            criarElemento('li', textoHorario(horario) + ' · ' + horario.quantidade + ' vaga(s)')
+        ));
+        resumoHorariosDaVaga.hidden = false;
+        avisoHorariosDaVaga.textContent = horarios.length === 1
+            ? '1 horário confirmado.' : horarios.length + ' horários confirmados.';
+    });
+
+    // Etapa 28 - Perfis locais, buscas registradas e exportação dos relatórios.
+    const seletorPerfil = pegar('selecionar-perfil');
+    const seletorSolicitante = pegar('selecionar-solicitante');
+    let buscaAberta = null;
+
+    // Os perfis dos solicitantes são identificados pelo nome cadastrado nas oportunidades.
+    function atualizarSeletorSolicitante() {
+        const nomes = [...new Set([
+            ...dadosLocais.vagas.map(vaga => vaga.responsavel),
+            ...dadosLocais.buscas.map(busca => busca.responsavel)
+        ].filter(Boolean))];
+        nomes.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        seletorSolicitante.replaceChildren(new Option('Todos os solicitantes', ''));
+        nomes.forEach(nome => seletorSolicitante.add(new Option(nome, nome)));
+        seletorSolicitante.value = dadosLocais.solicitanteEmUso;
+        mostrarDadosSolicitante();
+    }
+
+    // Mostra os cadastros e o histórico importado do perfil escolhido.
+    function mostrarDadosSolicitante() {
+        const secao = pegar('dados-solicitante-selecionado');
+        const resumo = pegar('resumo-solicitante');
+        const nome = dadosLocais.solicitanteEmUso;
+        resumo.replaceChildren();
+        secao.hidden = !nome;
+        if (!nome) {
+            return;
+        }
+
+        resumo.append(criarElemento('p', 'Nome da pessoa ou instituição: ' + nome));
+
+        const vagas = dadosLocais.vagas.filter(vaga => vaga.responsavel === nome);
+        for (const vaga of vagas) {
+            const cartao = criarElemento('article');
+            cartao.append(
+                criarElemento('h4', vaga.titulo),
+                criarElemento('p', 'Oportunidade cadastrada'),
+                criarElemento('p', 'Habilidades: ' + nomesHabilidades(habilidadesDe(vaga))),
+                criarElemento('p', 'Cidade: ' + nomeOpcao(cidadeOportunidade, vaga.cidade))
+            );
+            vaga.horarios.forEach(horario => cartao.append(criarElemento('p', 'Horário: ' + textoHorario(horario))));
+            resumo.append(cartao);
+        }
+
+        const buscas = dadosLocais.buscas.filter(busca => busca.responsavel === nome);
+        if (buscas.length) {
+            resumo.append(criarElemento('h4', 'Histórico de buscas'));
+        }
+        for (const busca of buscas) {
+            const cartao = criarElemento('article');
+            cartao.append(
+                criarElemento('h4', busca.vaga),
+                criarElemento('p', 'Habilidades procuradas: ' + busca.habilidades),
+                criarElemento('p', 'Cidade da atividade: ' + busca.cidade),
+                criarElemento('p', 'Horário da atividade: ' + busca.horario),
+                criarElemento('p', 'Resultados da busca: ' + busca.total)
+            );
+            resumo.append(cartao);
+        }
+    }
+
+    seletorSolicitante.addEventListener('change', () => {
+        dadosLocais.solicitanteEmUso = seletorSolicitante.value;
+        buscaAberta = null;
+        limparFormularioVaga();
+        pegar('aviso-vaga').textContent = '';
+        salvarDados();
+    });
+
+    pegar('novo-solicitante').addEventListener('click', () => {
+        seletorSolicitante.value = '';
+        seletorSolicitante.dispatchEvent(new Event('change'));
+        pegar('responsavel-oportunidade').focus();
+    });
+
+    function atualizarSeletorPerfil() {
+        seletorPerfil.replaceChildren(new Option('Novo voluntário', ''));
+        dadosLocais.perfis.forEach(perfil => {
+            const cidade = nomeOpcao(cidadeVoluntario, perfil.cidade);
+            seletorPerfil.add(new Option(perfil.nome + ' · ' + cidade, perfil.id));
+        });
+        seletorPerfil.value = dadosLocais.perfil?.id ?? '';
+    }
+
+    function criarIdPerfil() {
+        return globalThis.crypto?.randomUUID?.() ?? 'perfil-' + Date.now();
+    }
+
+    // Inicia um novo cadastro e mantém os perfis anteriores salvos.
+    pegar('novo-voluntario').addEventListener('click', () => {
+        seletorPerfil.value = '';
+        seletorPerfil.dispatchEvent(new Event('change'));
+        pegar('nome-voluntario').focus();
+    });
+
+    seletorPerfil.addEventListener('change', () => {
+        dadosLocais.perfil = dadosLocais.perfis.find(perfil => perfil.id === seletorPerfil.value) ?? null;
+        habilidadesSelecionadas.clear();
+        listaHabilidades.replaceChildren();
+        for (const opcao of seletorHabilidade.options) {
+            opcao.disabled = false;
+        }
+        seletorHabilidade.value = '';
+        botaoAdicionar.disabled = true;
+        cidadeVoluntario.value = '';
+        outraHabilidade.value = '';
+        pegar('formulario-perfil').reset();
+        diasDisponiveis.replaceChildren();
+        adicionarDia(false);
+        limparConfirmacaoHabilidades();
+        limparConfirmacaoHorarios();
+        carregarPerfil();
+        mostrarOutraHabilidade();
+        pegar('aviso-perfil').textContent = dadosLocais.perfil ? 'Perfil selecionado.' : 'Preencha os dados para cadastrar outro voluntário.';
+        salvarDados();
+    });
+
+    function buscarVoluntarios(vaga, horario) {
+        return dadosLocais.perfis.filter(perfil => perfil.recebeConvites
+            && habilidadesDe(vaga).some(valor => perfil.habilidades.includes(valor))
+            && cidadesCompativeis(perfil.cidade, vaga.cidade)
+            && periodosCompativeis(perfil.faixas, horario).length > 0);
+    }
+
+    function nomesHabilidades(valores) {
+        return valores.map(valor => nomeOpcao(habilidadeProcurada, valor)).join(', ');
+    }
+
+    // Identifica uma pesquisa pelos seus critérios, independentemente do resultado.
+    function chaveBusca(busca) {
+        const habilidades = busca.habilidades.split(',').map(normalizarTexto).sort();
+        return JSON.stringify([
+            normalizarTexto(busca.responsavel || ''), normalizarTexto(busca.vaga),
+            habilidades, normalizarTexto(busca.cidade), normalizarTexto(busca.horario)
+        ]);
+    }
+
+    // Mantém somente um registro por pesquisa. Quando possível, conserva o mais recente.
+    function consolidarBuscas(buscas) {
+        const unicas = new Map();
+        for (const busca of buscas) {
+            const chave = chaveBusca(busca);
+            const anterior = unicas.get(chave);
+            if (!anterior || (busca.data && anterior.data && busca.data > anterior.data)) {
+                unicas.set(chave, busca);
+            }
+        }
+        return Array.from(unicas.values());
+    }
+
+    function registrarBusca(vaga, horario, indice) {
+        const resultados = buscarVoluntarios(vaga, horario);
+        const novaBusca = {
+            data: new Date().toISOString(),
+            responsavel: vaga.responsavel,
+            vaga: vaga.titulo,
+            habilidades: nomesHabilidades(habilidadesDe(vaga)),
+            cidade: nomeOpcao(cidadeVoluntario, vaga.cidade),
+            horario: textoHorario(horario),
+            total: resultados.length
+        };
+        dadosLocais.buscas = consolidarBuscas([novaBusca, ...dadosLocais.buscas]);
+        buscaAberta = { vaga: vaga.id, indice };
+        salvarDados();
+        pegar('resultado-busca-voluntarios')?.focus();
+    }
+
+    function montarBusca(voluntarios, vaga, indice) {
+        const resultado = criarElemento('div');
+        resultado.id = 'resultado-busca-voluntarios';
+        resultado.tabIndex = -1;
+        resultado.append(criarElemento('p', voluntarios.length
+            ? voluntarios.length + ' perfil(is) compatível(is) com este horário.'
+            : 'Nenhum voluntário encontrado para este horário.'));
+
+        voluntarios.forEach(perfil => {
+            const nome = perfil.nome + ' · ' + nomeOpcao(cidadeVoluntario, perfil.cidade);
+            resultado.append(criarElemento('p', nome));
+            const horario = vaga.horarios[indice];
+            const periodos = periodosCompativeis(perfil.faixas, horario);
+            resultado.append(criarElemento('p', textoCompatibilidade(periodos, horario)));
+            if (!pedidoAtivo(vaga, indice, perfil)) {
+                resultado.append(criarBotao('Convidar ' + perfil.nome,
+                    () => registrarPedido(vaga, indice, 'convite', perfil)));
+            }
+        });
+        return resultado;
+    }
+
+    function linhasVoluntarios() {
+        return dadosLocais.perfis.map(perfil => [
+            perfil.nome,
+            nomeOpcao(cidadeVoluntario, perfil.cidade),
+            [nomesHabilidades(perfil.habilidades), perfil.outra].filter(Boolean).join(', '),
+            perfil.faixas.map(textoHorario).join(' / '),
+            perfil.recebeConvites ? 'Sim' : 'Não'
+        ]);
+    }
+
+    function linhasBuscas() {
+        return dadosLocais.buscas.map(busca => [
+            busca.data ? new Date(busca.data).toLocaleString('pt-BR') : '',
+            busca.responsavel || '', busca.vaga, busca.habilidades, busca.cidade, busca.horario, busca.total
+        ]);
+    }
+
+    function atualizarRelatorios() {
+        const voluntarios = linhasVoluntarios();
+        const todasBuscas = linhasBuscas();
+        const buscas = todasBuscas.filter(linha => !dadosLocais.solicitanteEmUso || linha[1] === dadosLocais.solicitanteEmUso);
+        pegar('indicador-voluntarios').textContent = 'Total de voluntários cadastrados: ' + dadosLocais.perfis.length;
+        pegar('indicador-oportunidades').textContent = 'Total de oportunidades cadastradas: ' + dadosLocais.vagas.length;
+        pegar('indicador-buscas').textContent = 'Total de buscas distintas: ' + todasBuscas.length;
+        pegar('total-voluntarios').textContent = voluntarios.length
+            ? 'Total de voluntários cadastrados: ' + voluntarios.length : 'Nenhum voluntário cadastrado.';
+        pegar('total-buscas').textContent = buscas.length
+            ? 'Buscas exibidas: ' + buscas.length : 'Nenhuma busca registrada.';
+
+        pegar('relatorio-voluntarios').replaceChildren(...voluntarios.map(linha =>
+            criarElemento('li', linha.slice(0, 4).join(' · ') + ' · Recebe convites: ' + linha[4])
+        ));
+        pegar('historico-buscas').replaceChildren(...buscas.map(linha =>
+            criarElemento('li', linha.slice(1, 6).filter(Boolean).join(' · ') + ' · Resultados: ' + linha[6])
+        ));
+        pegar('exportar-voluntarios').disabled = voluntarios.length === 0;
+        pegar('exportar-buscas').disabled = todasBuscas.length === 0;
+    }
+
+    function exportarCsv(nome, cabecalho, linhas) {
+        // Escapa aspas e impede que um texto digitado seja interpretado como fórmula.
+        const csv = [cabecalho, ...linhas].map(linha => linha.map(valor => {
+            let texto = String(valor);
+            if (/^\s*[=+@-]/.test(texto) || /^[\t\r\n]/.test(texto)) {
+                texto = "'" + texto;
+            }
+            return '"' + texto.replaceAll('"', '""') + '"';
+        }).join(';')).join('\r\n');
+
+        const arquivo = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(arquivo);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = nome;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    pegar('exportar-voluntarios').addEventListener('click', () => {
+        exportarCsv('voluntarios-dons-em-acao.csv',
+            ['Nome', 'Cidade', 'Habilidades', 'Disponibilidade', 'Recebe convites'], linhasVoluntarios());
+    });
+
+    pegar('exportar-buscas').addEventListener('click', () => {
+        exportarCsv('buscas-dons-em-acao.csv',
+            cabecalhoComSolicitante, linhasBuscas().map(linha => linha.slice(1)));
+    });
+
+    // Importação dos CSVs gerados pelos relatórios do aplicativo.
+    function lerCsv(texto, separador = ';') {
+        const linhas = [];
+        let linha = [];
+        let campo = '';
+        let entreAspas = false;
+        for (let i = 0; i < texto.length; i++) {
+            const caractere = texto[i];
+            if (caractere === '"') {
+                if (entreAspas && texto[i + 1] === '"') {
+                    campo += '"';
+                    i++;
+                } else {
+                    entreAspas = !entreAspas;
+                }
+            } else if (!entreAspas && caractere === separador) {
+                linha.push(campo);
+                campo = '';
+            } else if (!entreAspas && (caractere === '\n' || caractere === '\r')) {
+                if (caractere === '\r' && texto[i + 1] === '\n') {
+                    i++;
+                }
+                linha.push(campo);
+                if (linha.some(valor => valor.trim())) {
+                    linhas.push(linha);
+                }
+                linha = [];
+                campo = '';
+            } else {
+                campo += caractere;
+            }
+        }
+        if (entreAspas) {
+            throw new Error('O arquivo CSV contém aspas incompletas.');
+        }
+        linha.push(campo);
+        if (linha.some(valor => valor.trim())) {
+            linhas.push(linha);
+        }
+        return linhas;
+    }
+
+    function normalizarTexto(texto) {
+        return texto.trim().replace(/\s+/g, ' ');
+    }
+
+    function valorDaOpcao(seletor, texto) {
+        return Array.from(seletor.options).find(opcao =>
+            opcao.value && normalizarTexto(opcao.textContent) === normalizarTexto(texto))?.value;
+    }
+
+    function importarFaixas(texto) {
+        return texto.split(' / ').map(faixa => {
+            const partes = faixa.match(/^(.+?), das (.+?) às (.+)$/);
+            if (!partes) {
+                throw new Error('Disponibilidade inválida: ' + faixa);
+            }
+            const dia = Object.keys(nomesDias).find(valor =>
+                normalizarTexto(nomesDias[valor]) === normalizarTexto(partes[1]));
+            const inicio = valorDaOpcao(pegar('inicio-oportunidade'), partes[2]);
+            const fim = valorDaOpcao(pegar('fim-oportunidade'), partes[3]);
+            if (!dia || !inicio || !fim || inicio >= fim) {
+                throw new Error('Horário inválido: ' + faixa);
+            }
+            return { dia, inicio, fim };
+        });
+    }
+
+    function importarPerfil(linha) {
+        const [nome, cidadeTexto, habilidadesTexto, disponibilidade, convites] = linha;
+        const cidade = valorDaOpcao(cidadeVoluntario, cidadeTexto);
+        if (!nome.trim() || !cidade || !habilidadesTexto.trim() ||
+            !disponibilidade.trim() || !['Sim', 'Não'].includes(convites.trim())) {
+            throw new Error('Cadastro incompleto ou inválido: ' + nome);
+        }
+        const habilidades = [];
+        const outras = [];
+        for (const texto of habilidadesTexto.split(', ')) {
+            const valor = valorDaOpcao(seletorHabilidade, texto);
+            if (valor) {
+                if (!habilidades.includes(valor)) {
+                    habilidades.push(valor);
+                }
+            } else {
+                outras.push(texto);
+            }
+        }
+        return {
+            id: criarIdPerfil(),
+            nome: nome.trim(),
+            cidade,
+            habilidades,
+            outra: outras.join(', '),
+            faixas: importarFaixas(disponibilidade),
+            recebeConvites: convites.trim() === 'Sim'
+        };
+    }
+
+    function importarBusca(linha, cabecalho) {
+        // A data e o solicitante podem estar ausentes nos arquivos antigos.
+        const obter = nome => linha[cabecalho.indexOf(nome)] || '';
+        const data = obter('Data e hora');
+        const responsavel = obter('Nome da pessoa ou instituição');
+        const vaga = obter('Oportunidade');
+        const habilidades = obter('Habilidades procuradas');
+        const cidade = obter('Cidade da atividade');
+        const horario = obter('Horário da atividade');
+        const total = obter('Resultados');
+        if (!vaga.trim() || !habilidades.trim() || !cidade.trim() ||
+            !horario.trim() || !/^\d+$/.test(total.trim())) {
+            throw new Error('Registro de busca inválido: ' + vaga);
+        }
+
+        let dataRegistro = null;
+        if (data.trim()) {
+            const partes = data.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2}):(\d{2})$/);
+            if (!partes) {
+                throw new Error('Data de busca inválida: ' + data);
+            }
+            const [, dia, mes, ano, hora, minuto, segundo] = partes;
+            const momento = new Date(+ano, +mes - 1, +dia, +hora, +minuto, +segundo);
+            if (momento.getFullYear() !== +ano || momento.getMonth() !== +mes - 1 ||
+                momento.getDate() !== +dia || momento.getHours() !== +hora ||
+                momento.getMinutes() !== +minuto || momento.getSeconds() !== +segundo) {
+                throw new Error('Data de busca inválida: ' + data);
+            }
+            dataRegistro = momento.toISOString();
+        }
+
+        return {
+            data: dataRegistro,
+            responsavel: normalizarTexto(responsavel),
+            vaga: normalizarTexto(vaga),
+            habilidades: normalizarTexto(habilidades),
+            cidade: normalizarTexto(cidade),
+            horario: normalizarTexto(horario),
+            total: Number(total)
+        };
+    }
+
+    const cabecalhoVoluntarios = ['Nome', 'Cidade', 'Habilidades', 'Disponibilidade', 'Recebe convites'];
+    const cabecalhoBuscas = ['Data e hora', 'Oportunidade', 'Habilidades procuradas', 'Cidade da atividade', 'Horário da atividade', 'Resultados'];
+    const cabecalhoSemData = cabecalhoBuscas.slice(1);
+    const cabecalhoComSolicitante = ['Nome da pessoa ou instituição', ...cabecalhoSemData];
+    const cabecalhoCompleto = ['Data e hora', ...cabecalhoComSolicitante];
+
+    function tipoRelatorio(cabecalho) {
+        const texto = JSON.stringify(cabecalho.map(normalizarTexto));
+        if (texto === JSON.stringify(cabecalhoVoluntarios)) {
+            return 'voluntarios';
+        }
+        if (texto === JSON.stringify(cabecalhoBuscas) ||
+            texto === JSON.stringify(cabecalhoSemData) ||
+            texto === JSON.stringify(cabecalhoComSolicitante) ||
+            texto === JSON.stringify(cabecalhoCompleto)) {
+            return 'buscas';
+        }
+        return '';
+    }
+
+    function lerCsvDoRelatorio(texto) {
+        // Aceita CSV com ponto e vírgula ou vírgula.
+        for (const separador of [';', ',']) {
+            try {
+                const linhas = lerCsv(texto, separador);
+                if (linhas.length && tipoRelatorio(linhas[0])) {
+                    return linhas;
+                }
+            } catch {
+                // Tenta o próximo formato.
+            }
+        }
+
+        // Recupera arquivos regravados por planilhas que separaram
+        // o texto original em várias células e linhas.
+        const fragmentos = lerCsv(texto, ',').map(linha => {
+            while (linha.length > 1 && linha.at(-1) === '') {
+                linha.pop();
+            }
+            return linha.join(',');
+        });
+        const recuperado = lerCsv(fragmentos.join('\n'), ';');
+        if (recuperado.length && tipoRelatorio(recuperado[0])) {
+            return recuperado;
+        }
+        throw new Error('O arquivo não corresponde a um relatório do Dons em Ação.');
+    }
+
+    pegar('botao-importar-csv').addEventListener('click', async () => {
+        const campo = pegar('importar-csv');
+        const aviso = pegar('aviso-importacao');
+        const botao = pegar('botao-importar-csv');
+        if (!campo.files.length) {
+            aviso.textContent = 'Selecione um arquivo CSV antes de importar.';
+            return;
+        }
+
+        botao.disabled = true;
+        try {
+            const perfis = [];
+            const buscas = [];
+            for (const arquivo of campo.files) {
+                const linhas = lerCsvDoRelatorio(await arquivo.text());
+                const cabecalho = linhas.shift().map(normalizarTexto);
+                const tipo = tipoRelatorio(cabecalho);
+                const voluntarios = tipo === 'voluntarios';
+                const historico = tipo === 'buscas';
+                if (!voluntarios && !historico) {
+                    throw new Error('O arquivo ' + arquivo.name + ' não corresponde a um relatório do Dons em Ação.');
+                }
+                for (const linha of linhas) {
+                    if (historico && cabecalho[0] === 'Data e hora' && linha.length === cabecalho.length - 1) {
+                        linha.unshift('');
+                    }
+                    if (linha.length !== cabecalho.length) {
+                        throw new Error('Colunas inválidas no arquivo ' + arquivo.name + '.');
+                    }
+                    if (voluntarios) {
+                        perfis.push(importarPerfil(linha));
+                    } else {
+                        buscas.push(importarBusca(linha, cabecalho));
+                    }
+                }
+            }
+
+            // Evita repetir perfis e buscas caso o mesmo arquivo seja importado novamente.
+            const chavePerfil = perfil => JSON.stringify([
+                perfil.nome, perfil.cidade, [...perfil.habilidades].sort(), perfil.outra,
+                perfil.faixas, perfil.recebeConvites
+            ]);
+            const novosPerfis = [...dadosLocais.perfis];
+            let novasBuscas = [...dadosLocais.buscas];
+            for (const perfil of perfis) {
+                if (!novosPerfis.some(item => chavePerfil(item) === chavePerfil(perfil))) {
+                    novosPerfis.push(perfil);
+                }
+            }
+            // Completa registros antigos que ainda não têm o nome do solicitante.
+            for (const busca of buscas) {
+                if (busca.responsavel) {
+                    novasBuscas = novasBuscas.filter(item => item.responsavel ||
+                        chaveBusca({ ...item, responsavel: busca.responsavel }) !== chaveBusca(busca));
+                }
+            }
+            novasBuscas = consolidarBuscas([...buscas, ...novasBuscas]);
+            const totalPerfis = novosPerfis.length - dadosLocais.perfis.length;
+            const totalBuscas = consolidarBuscas(buscas).length;
+            const dadosImportados = {
+                ...dadosLocais,
+                perfis: novosPerfis,
+                buscas: novasBuscas.sort((a, b) => (b.data || '').localeCompare(a.data || ''))
+            };
+            localStorage.setItem(chaveDados, JSON.stringify(dadosImportados));
+            dadosLocais = dadosImportados;
+            atualizarPaineis();
+            aviso.textContent = 'Importação concluída: ' + totalPerfis + ' voluntário(s) e ' +
+                totalBuscas + ' busca(s) adicionadas ou atualizadas, sem repetições.';
+            campo.value = '';
+        } catch (erro) {
+            aviso.textContent = 'Não foi possível importar. ' + erro.message;
+        } finally {
+            botao.disabled = false;
+        }
+    });
+
+    // Consolida os históricos que já existiam antes desta atualização.
+    dadosLocais.buscas = consolidarBuscas(dadosLocais.buscas);
+    carregarPerfil();
+    mostrarOutraHabilidade();
+    pegar('responsavel-oportunidade').value = dadosLocais.solicitanteEmUso;
+    salvarDados();
+
+    // Etapa 27 - Mostra apenas a área selecionada na navegação.
+    function mostrarAreaSelecionada() {
+        const areaSelecionada = window.location.hash;
+        const atalhos = document.querySelectorAll('.navegacao-principal a');
+
+        atalhos.forEach(atalho => {
+            const destino = atalho.getAttribute('href');
+            const area = document.getElementById(destino.slice(1));
+            const selecionada = destino === areaSelecionada;
+            area.hidden = !selecionada;
+
+            if (selecionada) {
+                atalho.setAttribute('aria-current', 'location');
+            } else {
+                atalho.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    window.addEventListener('hashchange', mostrarAreaSelecionada);
+    mostrarAreaSelecionada();
+	</script>
 </body>
 </html>
