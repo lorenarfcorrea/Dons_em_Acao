@@ -47,35 +47,38 @@ mas poderá ser utilizado por outras igrejas e comunidades.
 
 ## Funcionalidades
 
-- Cadastro de perfis de voluntários.
-- Cadastro de dons, talentos e habilidades.
-- Registro de localização e disponibilidade.
-- Cadastro de oportunidades de voluntariado.
-- Match inteligente entre voluntários e oportunidades.
-- Gerenciamento de interesses e convites.
-- Histórico de buscas.
-- Exportação e importação de relatórios em formato CSV.
+- Cadastro e seleção de perfis de voluntários e solicitantes.
+- Cadastro de dons, talentos, habilidades, cidade e disponibilidade.
+- Validação de campos obrigatórios e confirmação do cadastro.
+- Cadastro, edição e cancelamento de oportunidades de voluntariado.
+- Match entre voluntários e oportunidades, com horários compatíveis total ou parcialmente.
+- Gerenciamento de interesses, convites e confirmações de participação.
+- Histórico de buscas por solicitante, sem pesquisas repetidas.
+- Indicadores de voluntários, oportunidades cadastradas e buscas distintas.
+- Exportação e importação de relatórios de voluntários e buscas em formato CSV.
 
 ## Match inteligente
 
-O sistema realiza uma comparação automática entre
-as habilidades, a localização e a disponibilidade
-dos voluntários e os requisitos das oportunidades cadastradas.
+O sistema compara automaticamente as habilidades, a localização e a
+disponibilidade dos voluntários com os requisitos das oportunidades cadastradas.
+O algoritmo utiliza regras de compatibilidade e considera cidades próximas.
 
-O algoritmo utiliza regras de compatibilidade para identificar
-os voluntários que podem atender a cada oportunidade.
+A compatibilidade de horário pode ser total ou parcial. Por exemplo, uma pessoa
+disponível das 9h às 12h pode ser encontrada para uma oportunidade das 8h às 13h.
+O aplicativo informa o período em que ela pode ajudar, permitindo que o
+solicitante avalie essa disponibilidade.
 
 ## Estrutura do projeto
 
-    Dons_em_Acao/
-    ├── css/
-    │   └── style.css
-    ├── js/
-    │   └── script.js
+Dons_em_Acao/
     ├── images/
     │   └── logo.png
     ├── index.html
     └── README.md
+
+A versão atual concentra o HTML, o CSS e o JavaScript no arquivo index.html.
+O projeto também contém as pastas css e js, utilizadas durante etapas
+anteriores do desenvolvimento para organizar os códigos em arquivos separados.
 
 ## Como executar
 
@@ -88,13 +91,18 @@ os voluntários que podem atender a cada oportunidade.
 
 ## Testes e melhorias
 
-Durante os testes da aplicação, identifiquei a necessidade
-de melhorar a organização do cadastro de voluntários.
+Durante os testes com a comunidade, identifiquei pontos que poderiam facilitar
+a utilização do aplicativo. A identificação do voluntário foi transferida para
+o início do cadastro, antes da escolha das habilidades.
 
-O campo de identificação do perfil foi transferido
-para o início da página, antes da escolha das habilidades,
-localização e disponibilidade, tornando o processo
-de cadastro mais simples e intuitivo.
+Um voluntário relatou dificuldade para salvar o perfil porque a informação
+da cidade obrigatória não estava clara. A validação foi melhorada para informar
+quais campos precisam ser preenchidos antes de concluir o cadastro.
+
+Os testes em dispositivos diferentes mostraram que os dados do LocalStorage
+ficam no navegador em que foram cadastrados. Também foi identificada a necessidade
+de considerar horários parcialmente compatíveis. A busca passou a mostrar o
+período em comum entre a disponibilidade e a oportunidade.
 
 ## Objetivos de Desenvolvimento Sustentável (ODS)
 
@@ -106,17 +114,18 @@ de cadastro mais simples e intuitivo.
 
 ## Armazenamento de dados
 
-Nesta primeira versão, os dados são armazenados
-localmente no navegador através do LocalStorage.
+Nesta primeira versão, os dados são armazenados localmente no navegador por
+meio do LocalStorage.
 
-A aplicação funciona como um protótipo acadêmico,
-sem compartilhamento de dados entre diferentes dispositivos
-e sem autenticação individual dos usuários.
+Uma pessoa responsável pela gestão do voluntariado pode utilizar o aplicativo
+no mesmo navegador para cadastrar voluntários e oportunidades, consultar as
+correspondências identificadas pelo sistema e acompanhar os interesses e convites.
+O acesso aos cadastros de diferentes dispositivos depende de armazenamento
+compartilhado, previsto como melhoria futura.
 
-Durante a etapa de testes com a comunidade, as informações
-dos participantes deverão ser fornecidas voluntariamente
-e utilizadas exclusivamente para os objetivos do projeto,
-preservando a privacidade dos envolvidos.
+Os relatórios CSV permitem transferir os perfis de voluntários e o histórico de
+buscas entre dispositivos. O histórico registra as informações das pesquisas,
+enquanto o indicador de oportunidades considera as vagas efetivamente cadastradas.
 
 ## Privacidade dos dados
 
