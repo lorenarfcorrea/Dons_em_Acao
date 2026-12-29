@@ -4,7 +4,6 @@
   <img src="images/logo.png" alt="Logo Dons em Ação" width="220">
 </p>
 
-**Conectando talentos para servir com amor.**
 
 ## Acesso à aplicação
 
@@ -55,7 +54,7 @@ mas poderá ser utilizado por outras igrejas e comunidades.
 - Match inteligente entre voluntários e oportunidades.
 - Gerenciamento de interesses e convites.
 - Histórico de buscas.
-- Exportação de relatórios em formato CSV.
+- Exportação e importação de relatórios em formato CSV.
 
 ## Match inteligente
 
@@ -96,10 +95,6 @@ O campo de identificação do perfil foi transferido
 para o início da página, antes da escolha das habilidades,
 localização e disponibilidade, tornando o processo
 de cadastro mais simples e intuitivo.
-
-Também realizei a separação dos códigos HTML, CSS e
-JavaScript em arquivos independentes, facilitando
-a organização e a manutenção do projeto.
 
 ## Objetivos de Desenvolvimento Sustentável (ODS)
 
