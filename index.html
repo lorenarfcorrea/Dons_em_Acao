@@ -2256,12 +2256,30 @@
         ]);
     }
 
+    // Conta as oportunidades publicadas e as identificadas no histórico de buscas.
+    function totalOportunidades() {
+        const chave = (responsavel, titulo, cidade) => JSON.stringify(
+            [responsavel || '', titulo, cidade].map(texto => normalizarTexto(texto).toLowerCase())
+        );
+        const publicadas = new Set(dadosLocais.vagas.map(vaga =>
+            chave(vaga.responsavel, vaga.titulo, nomeOpcao(cidadeOportunidade, vaga.cidade))
+        ));
+        const importadas = new Set();
+        for (const busca of dadosLocais.buscas) {
+            const identificacao = chave(busca.responsavel, busca.vaga, busca.cidade);
+            if (!publicadas.has(identificacao)) {
+                importadas.add(identificacao);
+            }
+        }
+        return dadosLocais.vagas.length + importadas.size;
+    }
+
     function atualizarRelatorios() {
         const voluntarios = linhasVoluntarios();
         const todasBuscas = linhasBuscas();
         const buscas = todasBuscas.filter(linha => !dadosLocais.solicitanteEmUso || linha[1] === dadosLocais.solicitanteEmUso);
         pegar('indicador-voluntarios').textContent = 'Total de voluntários cadastrados: ' + dadosLocais.perfis.length;
-        pegar('indicador-oportunidades').textContent = 'Total de oportunidades cadastradas: ' + dadosLocais.vagas.length;
+        pegar('indicador-oportunidades').textContent = 'Total de oportunidades cadastradas: ' + totalOportunidades();
         pegar('indicador-buscas').textContent = 'Total de buscas distintas: ' + todasBuscas.length;
         pegar('total-voluntarios').textContent = voluntarios.length
             ? 'Total de voluntários cadastrados: ' + voluntarios.length : 'Nenhum voluntário cadastrado.';
@@ -2554,8 +2572,6 @@
                 }
             }
             novasBuscas = consolidarBuscas([...buscas, ...novasBuscas]);
-            const totalPerfis = novosPerfis.length - dadosLocais.perfis.length;
-            const totalBuscas = consolidarBuscas(buscas).length;
             const dadosImportados = {
                 ...dadosLocais,
                 perfis: novosPerfis,
@@ -2564,8 +2580,7 @@
             localStorage.setItem(chaveDados, JSON.stringify(dadosImportados));
             dadosLocais = dadosImportados;
             atualizarPaineis();
-            aviso.textContent = 'Importação concluída: ' + totalPerfis + ' voluntário(s) e ' +
-                totalBuscas + ' busca(s) adicionadas ou atualizadas, sem repetições.';
+            aviso.textContent = '';
             campo.value = '';
         } catch (erro) {
             aviso.textContent = 'Não foi possível importar. ' + erro.message;
